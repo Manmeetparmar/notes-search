@@ -2,6 +2,7 @@ from pathlib import Path
 import sqlite3
 import time
 from pypdf import PdfReader
+from src.text import clean
 
 DATA_DIR = Path("data")
 DB_PATH = "pages.db"
@@ -23,6 +24,7 @@ def main():
             continue
         for i, page in enumerate(reader.pages):
             text = page.extract_text() or ""
+            text = clean(text)
             if len(text.strip()) < 50:
                 skipped += 1
                 continue
