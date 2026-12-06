@@ -7,3 +7,4 @@ This is a search engine for your notes, it helps identify and rank important top
 | Version | recall@5 | MRR |
 |---|---|---|
 | BM25 baseline | 0.65 | 0.61 |
+| BM25, licence pages removed | 0.65 | 0.60 |

@@ -28,6 +28,9 @@ def main():
             if len(text.strip()) < 50:
                 skipped += 1
                 continue
+            if text.startswith("MIT OpenCourseWare"):
+                skipped += 1
+                continue
             cur.execute("INSERT INTO pages (file, page, text) VALUES (?, ?, ?)", (p.name, i + 1, text))
             saved += 1
 
