@@ -1,0 +1,50 @@
+import csv
+import sqlite3
+
+from src.bm25 import search
+from src.index import load_index
+
+def load_questions(path = "eval/questions.csv"):
+    questions = []
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            relevant = set()
+            for item in row["relevant"].split("|"):
+                file, page = item.rsplit(":", 1)
+                relevant.add((file.strip(), int(page)))
+            questions.append((row["query"], relevant))
+    return questions
+
+def recall_at_k(results, relevant, k=5):
+    found = sum(1 for page in results[:k] if page in relevant)
+    return found / len(relevant)
+
+def reciprocal_rank(results,relevant):
+    for rank, page in enumerate(results, start=1):
+        if page in relevant:
+            return 1 / rank
+    return 0.0
+
+def main():
+    index, doc_lengths, avg_length = load_index()
+    conn = sqlite3.connect("pages.db")
+    questions = load_questions()
+    total_recall, total_rr = 0.0, 0.0
+    for query, relevant in questions:
+        ranked = search(query, index, doc_lengths, avg_length)
+        results = [conn.execute("SELECT file, page FROM pages WHERE id = ?",(page_id,)).fetchone() for page_id, _ in ranked]
+        r = recall_at_k(results, relevant)
+        rr = reciprocal_rank(results, relevant)
+        total_recall += r
+        total_rr += rr
+        if rr == 0.0:
+            print("MISS:", query)
+    conn.close()
+    n = len(questions)
+    print(f"\n{n} questions | recall@5 = {total_recall/n:.2f} | MRR = {total_rr/n:.2f}")
+
+if __name__ == "__main__":
+    main()
+
+
+    

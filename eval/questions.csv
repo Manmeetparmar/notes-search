@@ -1,0 +1,31 @@
+query,relevant
+heap sort,MIT Algorithms lecture-8.pdf:5|MIT Algorithms recitation-8.pdf:5
+how do I build a binary heap in linear time,MIT Algorithms lecture-8.pdf:6|MIT Algorithms recitation-8.pdf:4
+AVL tree rotation,MIT Algorithms lecture-7.pdf:3|MIT Algorithms recitation-7.pdf:2
+how do you rebalance an AVL tree after insertion,MIT Algorithms lecture-7.pdf:4|MIT Algorithms recitation-7.pdf:3
+merge sort recurrence and running time,MIT Algorithms lecture-3.pdf:5|MIT Algorithms lecture-15.pdf:2
+insertion sort steps,MIT Algorithms lecture-3.pdf:4
+counting sort with duplicate keys and stability,MIT Algorithms lecture-5.pdf:3|MIT Algorithms recitation-5.pdf:2
+how does radix sort use stable digit sorting,MIT Algorithms lecture-5.pdf:4|MIT Algorithms recitation-5.pdf:3
+why is comparison sorting Ω(n log n),MIT Algorithms lecture-5.pdf:2|MIT Algorithms recitation-5.pdf:1
+how does BFS find the shortest path in an unweighted graph,MIT Algorithms lecture-9.pdf:3|MIT Algorithms recitation-9.pdf:3
+graph adjacency list representation,MIT Algorithms lecture-9.pdf:2|MIT Algorithms recitation-9.pdf:2
+how does depth first search work and backtrack,MIT Algorithms lecture-10.pdf:2
+topological sort and detecting a directed cycle,MIT Algorithms lecture-10.pdf:4
+Bellman Ford with negative edges and negative cycles,MIT Algorithms lecture-12.pdf:2|MIT Algorithms lecture-12.pdf:3|MIT Algorithms lecture-12.pdf:4
+how does Dijkstra's algorithm work,MIT Algorithms lecture-13.pdf:2|MIT Algorithms lecture-13.pdf:3|MIT Algorithms recitation-13.pdf:1
+Dijkstra priority queue running time with a binary heap,MIT Algorithms lecture-13.pdf:4|MIT Algorithms recitation-13.pdf:4
+shortest path in a weighted DAG using edge relaxation,MIT Algorithms lecture-11.pdf:4|MIT Algorithms lecture-15.pdf:5
+how does Johnson's algorithm solve all pairs shortest paths,MIT Algorithms lecture-14.pdf:2|MIT Algorithms lecture-14.pdf:3|MIT Algorithms lecture-14.pdf:4
+dynamic programming SRTBOT steps for solving a problem,MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+top down memoization vs bottom up dynamic programming,MIT Algorithms lecture-15.pdf:3|MIT Algorithms recitation-15.pdf:2
+why does recursive Fibonacci repeat work and how does memoization help,MIT Algorithms lecture-15.pdf:2|MIT Algorithms lecture-15.pdf:3
+longest common subsequence DP recurrence,MIT Algorithms lecture-16.pdf:2|MIT Algorithms lecture-16.pdf:3
+longest increasing subsequence dynamic programming,MIT Algorithms lecture-16.pdf:4|MIT Algorithms lecture-16.pdf:5
+Floyd Warshall dynamic programming recurrence,MIT Algorithms lecture-17.pdf:3
+subset sum dynamic programming problem and recurrence,MIT Algorithms lecture-18.pdf:4
+DP,MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+dynamic programing,MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+algo,MIT Algorithms lecture-1.pdf:1
+algorithm,MIT Algorithms lecture-1.pdf:1
+sorting,MIT Algorithms lecture-3.pdf:2
