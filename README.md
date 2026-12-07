@@ -22,8 +22,10 @@ need the search to understand meaning, not just match words. Next step:
 embedding search, compared on the same 30 questions.
 
 ## How to run
+pip install -r requirements.txt
 python3 -m src.ingest                  # PDFs in data/ -> pages.db
 python3 -m src.index                   # pages.db -> index.pkl
-python3 -m src.search "heap sort"      # top 10 pages
-python3 -m src.evaluate                # recall@5 and MRR
-python3 -m pytest                      # 18 tests
+python3 -m src.search "heap sort"      # top 10 pages in the terminal
+uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs
+python3 -m src.evaluate                # recall@5 and MRR on 30 questions
+python3 -m pytest                      # 22 tests (API tests need index.pkl)
