@@ -1,0 +1,33 @@
+import os
+
+import pytest
+
+if not os.path.exists("index.pkl"):
+    pytest.skip("needs pages.db and index.pkl: run ingest and index first", allow_module_level=True)
+
+from fastapi.testclient import TestClient   # noqa: E402
+
+from src.api import app    # noqa: E402
+
+client = TestClient(app)
+
+def test_search_returns_results():
+    response = client.get("/search", params={"q": "binary search tree"})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["query"] == "binary search tree"
+    assert len(data["results"]) > 0
+    assert {"file", "page", "score", "snippets"} <= data["results"][0].keys()
+
+def test_k_limits_number_of_results():
+    response = client.get("/search", params={"q": "sort", "k": 1})
+    assert len(response.json()["results"]) == 1
+
+def test_empty_query_is_rejected():
+    response = client.get("/search", params={"q": "   "})
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Query must not be empty"
+
+def test_missing_query_is_rejected():
+    response = client.get("/search")
+    assert response.status_code == 422
