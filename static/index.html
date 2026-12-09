@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notes Search</title>
+</head>
+
+<body>
+    <h1>Notes Search</h1>
+    <p>Search the MIT 6.006 algorithms lecture notes.</p>
+    <form id="search-form">
+        <input id="query" type="text" placeholder="e.g. heap sort" autofocus>
+        <button type="submit">search</button>
+    </form>
+    <p id="status"></p>
+    <ol id="results"></ol>
+
+    <script>
+        const form = document.getElementById("search-form");
+        const queryBox = document.getElementById("query");
+        const statusLine = document.getElementById("status");
+        const resultList = document.getElementById("results");
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const q = queryBox.value.trim();
+            if (q == ""){
+                return;
+            }
+            statusLine.textContent = "Searching...";
+            resultList.innerHTML = "";
+
+            const response = await fetch("/search?q=" + encodeURIComponent(q));
+            const data = await response.json();
+            if(!response.ok){
+                statusLine.textContent = "Error: "+ data.detail;
+                return;
+            }
+
+            statusLine.textContent = data.results.length + " results in " + data.took_ms + " ms";
+            for (const result of data.results){
+                const item = document.createElement("li");
+                const title = document.createElement("strong");
+                title.textContent = result.file + ", page "+ result.page;
+                const snippet = document.createElement("p");
+                snippet.textContent = result.snippets + " .....";
+                item.append(title,snippet);
+                resultList.append(item);
+            }
+        });
+    </script>
+</body>
+
+</html>

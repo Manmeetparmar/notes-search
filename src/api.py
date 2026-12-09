@@ -2,6 +2,7 @@ import time
 import sqlite3
 
 from fastapi import FastAPI,HTTPException
+from fastapi.responses import FileResponse
 
 from src.bm25 import search
 from src.index import load_index
@@ -9,6 +10,10 @@ from src.index import load_index
 app = FastAPI(title = 'Notes Search')
 
 index, doc_lengths, avg_length = load_index()
+
+@app.get("/")
+def home():
+    return FileResponse("static/index.html")
 
 @app.get("/search")
 def search_notes(q: str, k: int = 10):

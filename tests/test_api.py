@@ -31,3 +31,8 @@ def test_empty_query_is_rejected():
 def test_missing_query_is_rejected():
     response = client.get("/search")
     assert response.status_code == 422
+
+def test_home_page_has_search_box():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert 'id="search-form' in response.text

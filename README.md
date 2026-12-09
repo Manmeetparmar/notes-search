@@ -26,6 +26,6 @@ pip install -r requirements.txt
 python3 -m src.ingest                  # PDFs in data/ -> pages.db
 python3 -m src.index                   # pages.db -> index.pkl
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
-uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs
+uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on 30 questions
-python3 -m pytest                      # 22 tests (API tests need index.pkl)
+python3 -m pytest                      # 23 tests (API tests need index.pkl)
