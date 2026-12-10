@@ -5,7 +5,9 @@
 - Day 4: BM25 ranking from scratch + command-line search, 0.05 to 0.10 ms per query
 - Day 5: evaluation with 30 hand-labelled questions; skipped 39 licence pages,
   added plural stemming, removed repeated page header.
-  Now: 197 pages, 2686 unique words, 110 KB index, 18 tests passing
+  Now: 197 pages, 2686 unique words, 110 KB index, 27 tests passing
+- Week 2: search page at / with snippets around the match, highlighted query words, and links that open the PDF at the right page, also added edge cases like  no pdf exist and add text for when word not found or when the server is down.
+
 
 ## Results (30 test questions)
 | Version | recall@5 | MRR |
@@ -28,4 +30,4 @@ python3 -m src.index                   # pages.db -> index.pkl
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on 30 questions
-python3 -m pytest                      # 23 tests (API tests need index.pkl)
+python3 -m pytest                      # 27 tests (API tests need index.pkl)

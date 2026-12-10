@@ -5,6 +5,38 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Notes Search</title>
+    <style>
+        body{
+            font-family: system-ui, sans-serif;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px;
+            line-height: 1.5;
+        }
+        form {
+            display: flex;
+            gap: 8px;
+        }
+        #query {
+            flex: 1;
+            font-size: 16px;
+            padding: 8px;
+        }
+        button {
+            font-size: 16px;
+            padding: 8px 16px;
+        }
+        #results li {
+            margin-bottom: 16px;
+        }
+        #results p {
+            margin: 4px 0;
+            color: #444;
+        }
+        mark {
+            background: #fff3a3;
+        }
+    </style>
 </head>
 
 <body>
@@ -23,6 +55,25 @@
         const statusLine = document.getElementById("status");
         const resultList = document.getElementById("results");
 
+        function addHighlighted(element,text,terms){
+            if(terms.length === 0){
+                element.append(text);
+                return;
+            }
+            const pattern = new RegExp("(" + terms.join("|") + ")","gi");
+            const parts = text.split(pattern);
+            for(let i = 0;i<parts.length;i++){
+                if(i % 2 === 1){
+                    const mark = document.createElement("mark");
+                    mark.textContent = parts[i];
+                    element.append(mark);
+                }
+                else{
+                    element.append(parts[i]);
+                }
+            }
+        }
+
         form.addEventListener("submit", async function (event) {
             event.preventDefault();
             const q = queryBox.value.trim();
@@ -32,20 +83,34 @@
             statusLine.textContent = "Searching...";
             resultList.innerHTML = "";
 
-            const response = await fetch("/search?q=" + encodeURIComponent(q));
-            const data = await response.json();
+            let response, data;
+            try{
+                response = await fetch("/search?q=" + encodeURIComponent(q));
+                data = await response.json();
+            } catch(error){
+                statusLine.textContent = "Could not reach the server, Is it Running?";
+                return;
+            }
+
             if(!response.ok){
                 statusLine.textContent = "Error: "+ data.detail;
+                return;
+            }
+            if (data.results.length === 0) {
+                statusLine.textContent = "No pages matched. Try different words.";
                 return;
             }
 
             statusLine.textContent = data.results.length + " results in " + data.took_ms + " ms";
             for (const result of data.results){
                 const item = document.createElement("li");
-                const title = document.createElement("strong");
-                title.textContent = result.file + ", page "+ result.page;
+                const title = document.createElement("a");
+                title.href = "/pdfs/" + encodeURIComponent(result.file)+"#page=" + result.page;
+                title.target = "_blank";
+                title.textContent = result.file + ", page "+result.page;
                 const snippet = document.createElement("p");
-                snippet.textContent = result.snippets + " .....";
+                addHighlighted(snippet, result.snippets, data.terms);
+                snippet.append(" .....");
                 item.append(title,snippet);
                 resultList.append(item);
             }

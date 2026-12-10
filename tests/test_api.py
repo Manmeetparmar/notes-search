@@ -18,6 +18,7 @@ def test_search_returns_results():
     assert data["query"] == "binary search tree"
     assert len(data["results"]) > 0
     assert {"file", "page", "score", "snippets"} <= data["results"][0].keys()
+    assert data["terms"] == ["binary","search","tree"]
 
 def test_k_limits_number_of_results():
     response = client.get("/search", params={"q": "sort", "k": 1})
@@ -36,3 +37,7 @@ def test_home_page_has_search_box():
     response = client.get("/")
     assert response.status_code == 200
     assert 'id="search-form' in response.text
+
+def test_missing_pdf_gives_404():
+    response = client.get("/pdfs/no-such-file.pdf")
+    assert response.status_code == 404

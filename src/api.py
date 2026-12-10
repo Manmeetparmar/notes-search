@@ -3,11 +3,15 @@ import sqlite3
 
 from fastapi import FastAPI,HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from src.bm25 import search
 from src.index import load_index
+from src.snippet import make_snippet
+from src.text import tokenize
 
 app = FastAPI(title = 'Notes Search')
+app.mount("/pdfs", StaticFiles(directory="data"), name= "pdfs")
 
 index, doc_lengths, avg_length = load_index()
 
@@ -19,6 +23,7 @@ def home():
 def search_notes(q: str, k: int = 10):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
+    terms = tokenize(q)
     start = time.time()
     ranked = search(q, index, doc_lengths, avg_length, top_k=k)
     ms = (time.time() - start) * 1000
@@ -26,6 +31,6 @@ def search_notes(q: str, k: int = 10):
     results = []
     for page_id, score in ranked:
         file, page, text = conn.execute("SELECT file, page, text FROM pages WHERE id = ?", (page_id,)).fetchone()
-        results.append({"file": file, "page": page, "score": round(score, 3), "snippets": text[:200]})
+        results.append({"file": file, "page": page, "score": round(score, 3), "snippets": make_snippet(text,terms)})
     conn.close()
-    return {"query": q, "took_ms": round(ms, 2), "results": results}
+    return {"query": q, "terms": terms, "took_ms": round(ms, 2), "results": results}
