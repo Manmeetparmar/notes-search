@@ -6,7 +6,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
-RUN python -m src.ingest && src.index
+RUN python -m src.ingest && python -m src.index
 
 EXPOSE 8000
 CMD exec uvicorn src.api:app --host 0.0.0.0 --port ${PORT:-8000}
