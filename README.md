@@ -1,5 +1,5 @@
 # notes-search
-A search engine for lecture notes, written from scratch in Python. Current featues:- an inverted index,
+A search engine for lecture notes, written from scratch in Python. Current features:- an inverted index,
 BM25 ranking, a FastAPI backend and a small search page. It currently searches the
 MIT 6.006 algorithms lecture notes.
 
@@ -35,7 +35,11 @@ python3 -m src.index                   # pages.db -> index.pkl
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on 30 questions
-python3 -m pytest                      # 27 tests (API tests need index.pkl)
+python3 -m pytest                      # 28 tests (API tests need index.pkl)
+Or 
+run everything in Docker (it builds the index inside the image):
+docker build -t notes-search .
+docker run -p 8000:8000 notes-search   # then open http://127.0.0.1:8000/
 
 ## Data and licence
 The PDFs in `data/` are the lecture notes and recitations of
