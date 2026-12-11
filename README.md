@@ -1,3 +1,8 @@
+# notes-search
+A search engine for lecture notes, written from scratch in Python. Current featues:- an inverted index,
+BM25 ranking, a FastAPI backend and a small search page. It currently searches the
+MIT 6.006 algorithms lecture notes.
+
 ## Progress
 - Day 1: ingested 39 MIT 6.006 PDFs (lectures + recitations), 236 pages, 2.2 s
 - Day 2: text cleaning (ligatures, hyphenated words, whitespace) and tokenizer, with tests
@@ -31,3 +36,13 @@ python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on 30 questions
 python3 -m pytest                      # 27 tests (API tests need index.pkl)
+
+## Data and licence
+The PDFs in `data/` are the lecture notes and recitations of
+[MIT 6.006 Introduction to Algorithms, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/).
+They are kept in this repo so the app can be built from it alone.
+`pages.db` and `index.pkl` are built from them and are not committed.
+
+Erik Demaine, Jason Ku, and Justin Solomon. 6.006 Introduction to Algorithms. Spring 2020.
+Massachusetts Institute of Technology: MIT OpenCourseWare, https://ocw.mit.edu/.
+License: [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

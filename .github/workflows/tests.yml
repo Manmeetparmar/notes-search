@@ -11,4 +11,6 @@ jobs:
               with:
                 python-version: "3.13"
             - run: pip install -r requirements.txt
+            - run: python -m src.ingest
+            - run: python -m src.index
             - run: python -m pytest

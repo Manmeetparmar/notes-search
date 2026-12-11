@@ -37,7 +37,14 @@ def test_home_page_has_search_box():
     response = client.get("/")
     assert response.status_code == 200
     assert 'id="search-form' in response.text
+    assert 'CC BY-NC-SA' in response.text
 
 def test_missing_pdf_gives_404():
     response = client.get("/pdfs/no-such-file.pdf")
     assert response.status_code == 404
+
+def test_result_link_opens_the_pdf():
+    first = client.get("/search", params={"q": "heap"}).json()["results"][0]
+    response = client.get('/pdfs/'+first["file"])
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
