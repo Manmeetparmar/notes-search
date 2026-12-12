@@ -19,6 +19,10 @@ index, doc_lengths, avg_length = load_index()
 def home():
     return FileResponse("static/index.html")
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "pages": len(doc_lengths)}
+
 @app.get("/search")
 def search_notes(q: str, k: int = 10):
     if not q.strip():

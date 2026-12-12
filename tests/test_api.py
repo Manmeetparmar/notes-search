@@ -48,3 +48,9 @@ def test_result_link_opens_the_pdf():
     response = client.get('/pdfs/'+first["file"])
     assert response.status_code == 200
     assert response.headers["content-type"] == "application/pdf"
+
+def test_health_check():
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+    assert response.json()["pages"] > 0

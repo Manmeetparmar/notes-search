@@ -1,7 +1,7 @@
 .git
 .github
 __pycache__
-pytest_cache
+.pytest_cache
 .venv
 pages.db
 index.pkl
