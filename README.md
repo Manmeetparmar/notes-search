@@ -59,3 +59,8 @@ They are kept in this repo so the app can be built from it alone.
 Erik Demaine, Jason Ku, and Justin Solomon. 6.006 Introduction to Algorithms. Spring 2020.
 Massachusetts Institute of Technology: MIT OpenCourseWare, https://ocw.mit.edu/.
 License: [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## Deployment
+The live site runs on [Render](https://render.com)'s free tier. Render builds the
+Dockerfile from this repo and redeploys when a push to `main` passes both CI jobs.
+It sends traffic to a new version only after `/health` answers.
