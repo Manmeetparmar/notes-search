@@ -46,7 +46,9 @@
 
 <body>
     <h1>Notes Search</h1>
-    <p>Search the MIT 6.006 algorithms lecture notes.</p>
+    <p>Search the MIT 6.006 algorithms lecture notes.
+    Didn't find what you wanted? <a id="feedback" href="https://forms.gle/QMxrreyrqfDrXqek8" target="_blank">Tell me in 1 minute</a>.
+    </p>
     <form id="search-form">
         <input id="query" type="text" placeholder="e.g. heap sort" autofocus>
         <button type="submit">search</button>
@@ -109,7 +111,7 @@
                 return;
             }
             if (data.results.length === 0) {
-                statusLine.textContent = "No pages matched. Try different words.";
+                statusLine.textContent = "No pages matched. Try different words, or tell me what you were looking for (link above).";
                 return;
             }
 

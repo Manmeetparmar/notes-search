@@ -6,7 +6,7 @@ BM25 ranking, a FastAPI backend and a small search page. It currently searches t
 MIT 6.006 algorithms lecture notes.
 
 **Try it live:** https://notes-search.onrender.com
-(free hosting: if nobody has used it for 15 minutes, the first load takes about a minute while the server wakes up)
+(free hosting: if nobody has used it for 15 minutes, the first load can take up to a minute while the server wakes up)
 
 ## Progress
 - Day 1: ingested 39 MIT 6.006 PDFs (lectures + recitations), 236 pages, 2.2 s
@@ -16,8 +16,9 @@ MIT 6.006 algorithms lecture notes.
 - Day 5: evaluation with 30 hand-labelled questions; skipped 39 licence pages,
   added plural stemming, removed repeated page header.
   Now: 197 pages, 2686 unique words, 110 KB index, 27 tests passing
-- Week 2: search page at / with snippets around the match, highlighted query words, and links that open the PDF at the right page, also added edge cases like  no pdf exist and add text for when word not found or when the server is down.
-- deployed it on Render with Docker , so that anyone can access it and search notes and it only redeploys after both CI jobs pass.
+- Week 2: search page at / with snippets around the match, highlighted query words, and links that open the PDF
+  at the right page. It handles a search with no matches, a missing PDF and the server being down.
+- Deployed on Render with Docker, so anyone can search the notes online. It only redeploys after both CI jobs pass.
 
 
 ## Results (30 test questions)
@@ -42,7 +43,7 @@ python3 -m src.index                   # pages.db -> index.pkl
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on 30 questions
-python3 -m pytest                      # 29 tests (API tests need index.pkl)
+python3 -m pytest                      # 30 tests (API tests need index.pkl)
 ```
 Or run everything in Docker (it builds the index inside the image):
 ```

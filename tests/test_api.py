@@ -1,4 +1,5 @@
 import os
+import logging
 
 import pytest
 
@@ -38,6 +39,7 @@ def test_home_page_has_search_box():
     assert response.status_code == 200
     assert 'id="search-form' in response.text
     assert 'CC BY-NC-SA' in response.text
+    assert 'id="feedback"' in response.text
 
 def test_missing_pdf_gives_404():
     response = client.get("/pdfs/no-such-file.pdf")
@@ -54,3 +56,9 @@ def test_health_check():
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
     assert response.json()["pages"] > 0
+
+def test_search_is_logged(caplog):
+    caplog.set_level(logging.INFO, logger="notes_search")
+    client.get("/search", params={"q": "heap sort"})
+    assert "q='heap sort'" in caplog.text
+    assert "results=10" in caplog.text
