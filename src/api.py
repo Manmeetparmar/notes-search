@@ -32,6 +32,7 @@ def search_notes(q: str, k: int = 10):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
     terms = tokenize(q)
+    missing = [t for t in terms if t not in index]
     start = time.time()
     ranked = search(q, index, doc_lengths, avg_length, top_k=k)
     ms = (time.time() - start) * 1000
@@ -43,4 +44,4 @@ def search_notes(q: str, k: int = 10):
     conn.close()
     top = f"{results[0]['file']} p{results[0]['page']}" if results else "-"
     logger.info("search q=%r results=%d top=%s ms=%.1f", q, len(results), top, ms)
-    return {"query": q, "terms": terms, "took_ms": round(ms, 2), "results": results}
+    return {"query": q, "terms": terms, "missing": missing, "took_ms": round(ms, 2), "results": results}

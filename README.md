@@ -19,6 +19,8 @@ MIT 6.006 algorithms lecture notes.
 - Week 2: search page at / with snippets around the match, highlighted query words, and links that open the PDF
   at the right page. It handles a search with no matches, a missing PDF and the server being down.
 - Deployed on Render with Docker, so anyone can search the notes online. It only redeploys after both CI jobs pass.
+- First feedback round: the page now says which search words aren't in the notes at all (e.g. "quicksort"),
+  instead of quietly showing pages that only match the other words.
 
 
 ## Results (30 test questions)
@@ -43,7 +45,7 @@ python3 -m src.index                   # pages.db -> index.pkl
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on 30 questions
-python3 -m pytest                      # 30 tests (API tests need index.pkl)
+python3 -m pytest                      # 31 tests (API tests need index.pkl)
 ```
 Or run everything in Docker (it builds the index inside the image):
 ```

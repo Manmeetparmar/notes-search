@@ -62,3 +62,7 @@ def test_search_is_logged(caplog):
     client.get("/search", params={"q": "heap sort"})
     assert "q='heap sort'" in caplog.text
     assert "results=10" in caplog.text
+
+def test_search_reports_missing_words():
+    response = client.get("/search", params={"q": "quicksort time complexity"})
+    assert response.json()["missing"] == ["quicksort"]

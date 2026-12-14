@@ -110,12 +110,17 @@
                 statusLine.textContent = "Error: "+ data.detail;
                 return;
             }
+            let note = "";
+            if (data.missing.length > 0) {
+                note = " Not in these notes: " + data.missing.join(", ") + ".";
+            }
+
             if (data.results.length === 0) {
-                statusLine.textContent = "No pages matched. Try different words, or tell me what you were looking for (link above).";
+                statusLine.textContent = "No pages matched." + note + " Try different words, or tell me what you were looking for (link above).";
                 return;
             }
 
-            statusLine.textContent = data.results.length + " results in " + data.took_ms + " ms";
+            statusLine.textContent = data.results.length + " results in " + data.took_ms + " ms." + note;
             for (const result of data.results){
                 const item = document.createElement("li");
                 const title = document.createElement("a");
