@@ -66,3 +66,8 @@ def test_search_is_logged(caplog):
 def test_search_reports_missing_words():
     response = client.get("/search", params={"q": "quicksort time complexity"})
     assert response.json()["missing"] == ["quicksort"]
+
+def test_k_outside_1_to_50_is_rejected():
+    for bad_k in [0, -1, 51]:
+        response = client.get("/search", params={"q": "heap", "k": bad_k})
+        assert response.status_code == 422

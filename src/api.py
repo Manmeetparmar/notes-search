@@ -2,7 +2,7 @@ import logging
 import time
 import sqlite3
 
-from fastapi import FastAPI,HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -28,7 +28,7 @@ def health():
     return {"status": "ok", "pages": len(doc_lengths)}
 
 @app.get("/search")
-def search_notes(q: str, k: int = 10):
+def search_notes(q: str, k: int = Query(10, ge=1, le=50)):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
     terms = tokenize(q)
