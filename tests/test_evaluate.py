@@ -1,4 +1,9 @@
-from src.evaluate import recall_at_k, reciprocal_rank
+import os
+import sqlite3
+
+import pytest
+
+from src.evaluate import load_questions, recall_at_k, reciprocal_rank
 
 RELEVANT = {("lec8.pdf", 5), ("lec8.pdf", 6)}
 
@@ -17,3 +22,13 @@ def test_reciprocal_rank_uses_first_hit():
 
 def test_reciprocal_rank_is_zero_when_nothing_found():
     assert reciprocal_rank([("x.pdf", 1)], RELEVANT) == 0.0
+
+@pytest.mark.skipif(not os.path.exists("pages.db"), reason="needs pages.db: run ingest first")
+def test_every_label_is_a_real_page():
+    conn = sqlite3.connect("pages.db")
+    for path in ["eval/questions.csv", "eval/classmates.csv"]:
+        for query, relevant in load_questions(path):
+            for file, page in relevant:
+                row = conn.execute("SELECT 1 FROM pages WHERE file = ? AND page = ?", (file, page)).fetchone()
+                assert row is not None, f"{path}: '{query}' points to {file} page {page}, which is not in pages.db"
+    conn.close()

@@ -1,5 +1,6 @@
 import csv
 import sqlite3
+import sys
 
 from src.bm25 import search
 from src.index import load_index
@@ -26,6 +27,7 @@ def reciprocal_rank(results,relevant):
     return 0.0
 
 def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else "eval/questions.csv"
     index, doc_lengths, avg_length = load_index()
     conn = sqlite3.connect("pages.db")
     questions = load_questions()

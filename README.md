@@ -23,7 +23,9 @@ MIT 6.006 algorithms lecture notes.
   instead of quietly showing pages that only match the other words.
 
 
-## Results (30 test questions)
+## Results
+
+### My 30 test questions
 | Version | recall@5 | MRR |
 |---|---|---|
 | BM25 baseline | 0.65 | 0.61 |
@@ -37,6 +39,23 @@ Cleaning fixes made the data correct but barely changed ranking (changes of
 need the search to understand meaning, not just match words. Next step:
 embedding search, compared on the same 30 questions.
 
+### 52 real searches from classmates
+In December 2026 I shared the live site with classmates and logged every search.
+I kept each search that has a right page in the notes (52, most from one tester),
+labelled it, and saved it as a second test set: `eval/classmates.csv`.
+
+| Version | recall@5 | MRR |
+|---|---|---|
+| BM25 | 0.73 | 0.67 |
+
+These are short keyword searches, which suit word matching, so the score is higher
+than on my own longer questions. Every miss is the right topic in different words:
+heapsort, mergesort, djikstra, SRTBOT and dp are written differently in the notes, and
+the page that explains deleting from a binary search tree never uses the word "search".
+I kept every labelled search, not only the misses: a test set made only of BM25's
+failures would make any new method look better by default.
+What came in and how I sorted it: `notes/feedback.md`.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -44,8 +63,9 @@ python3 -m src.ingest                  # PDFs in data/ -> pages.db
 python3 -m src.index                   # pages.db -> index.pkl
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
-python3 -m src.evaluate                # recall@5 and MRR on 30 questions
-python3 -m pytest                      # 31 tests (API tests need index.pkl)
+python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
+python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
+python3 -m pytest                      # 32 tests (API tests need index.pkl)
 ```
 Or run everything in Docker (it builds the index inside the image):
 ```

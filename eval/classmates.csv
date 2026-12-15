@@ -1,0 +1,53 @@
+query,relevant
+Dijkstra running time,MIT Algorithms lecture-13.pdf:4|MIT Algorithms recitation-13.pdf:2
+how to rebalance an AVL tree,MIT Algorithms lecture-7.pdf:3|MIT Algorithms lecture-7.pdf:4|MIT Algorithms recitation-7.pdf:3
+AVL rotation,MIT Algorithms lecture-7.pdf:1|MIT Algorithms lecture-7.pdf:3|MIT Algorithms recitation-7.pdf:2
+avl,MIT Algorithms lecture-7.pdf:1|MIT Algorithms recitation-7.pdf:1
+heap sort,MIT Algorithms lecture-8.pdf:5|MIT Algorithms recitation-8.pdf:5
+heapsort,MIT Algorithms lecture-8.pdf:5|MIT Algorithms recitation-8.pdf:5
+djikstra,MIT Algorithms lecture-13.pdf:2|MIT Algorithms lecture-13.pdf:3|MIT Algorithms recitation-13.pdf:1
+dijkstras algorithm,MIT Algorithms lecture-13.pdf:2|MIT Algorithms lecture-13.pdf:3|MIT Algorithms recitation-13.pdf:1
+BFS,MIT Algorithms lecture-9.pdf:4|MIT Algorithms recitation-9.pdf:3
+breadth first search,MIT Algorithms lecture-9.pdf:4|MIT Algorithms recitation-9.pdf:3
+dfs,MIT Algorithms lecture-10.pdf:2|MIT Algorithms recitation-10.pdf:1
+longest common subsequence,MIT Algorithms lecture-16.pdf:2|MIT Algorithms lecture-16.pdf:3
+LCS,MIT Algorithms lecture-16.pdf:2|MIT Algorithms lecture-16.pdf:3
+knapsack,MIT Algorithms recitation-18.pdf:3|MIT Algorithms recitation-19.pdf:1
+topological sort,MIT Algorithms lecture-10.pdf:4|MIT Algorithms recitation-10.pdf:3
+master theorem,MIT Algorithms recitation-3.pdf:5|MIT Algorithms recitation-3.pdf:6
+counting sort radix sort,MIT Algorithms lecture-5.pdf:3|MIT Algorithms lecture-5.pdf:4|MIT Algorithms recitation-5.pdf:2|MIT Algorithms recitation-5.pdf:3
+hash table collision,MIT Algorithms lecture-4.pdf:3|MIT Algorithms recitation-4.pdf:4
+merge sort recurrence,MIT Algorithms lecture-3.pdf:5|MIT Algorithms recitation-3.pdf:4|MIT Algorithms lecture-15.pdf:2
+what is amortized analysis,MIT Algorithms lecture-2.pdf:4|MIT Algorithms recitation-2.pdf:6
+bellman ford negative cycle,MIT Algorithms lecture-12.pdf:2|MIT Algorithms lecture-12.pdf:4|MIT Algorithms recitation-12.pdf:1
+dynamic programming,MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+dp,MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+SRTBOT,MIT Algorithms lecture-15.pdf:1|MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+floyd warshall,MIT Algorithms lecture-17.pdf:3
+binary search tree delete,MIT Algorithms lecture-6.pdf:3|MIT Algorithms recitation-6.pdf:4
+sorting,MIT Algorithms lecture-3.pdf:2
+heaps,MIT Algorithms lecture-8.pdf:4|MIT Algorithms recitation-8.pdf:3
+priority queue decrease key,MIT Algorithms lecture-13.pdf:2|MIT Algorithms recitation-13.pdf:3
+srt bot,MIT Algorithms lecture-15.pdf:1|MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+heap-sort,MIT Algorithms lecture-8.pdf:5|MIT Algorithms recitation-8.pdf:5
+merge-sort,MIT Algorithms lecture-3.pdf:5|MIT Algorithms recitation-3.pdf:4
+mergesort,MIT Algorithms lecture-3.pdf:5|MIT Algorithms recitation-3.pdf:4
+rotations,MIT Algorithms lecture-7.pdf:1|MIT Algorithms lecture-7.pdf:3|MIT Algorithms recitation-7.pdf:2
+shortest path,MIT Algorithms lecture-9.pdf:3|MIT Algorithms lecture-11.pdf:1
+binary search time complexity,MIT Algorithms recitation-3.pdf:1|MIT Algorithms recitation-3.pdf:2
+dijkstra,MIT Algorithms lecture-13.pdf:2|MIT Algorithms lecture-13.pdf:3|MIT Algorithms recitation-13.pdf:1
+Dijkstra's,MIT Algorithms lecture-13.pdf:2|MIT Algorithms lecture-13.pdf:3|MIT Algorithms recitation-13.pdf:1
+bfs vs dfs,MIT Algorithms lecture-10.pdf:2|MIT Algorithms recitation-10.pdf:1
+avl tree height proof,MIT Algorithms lecture-7.pdf:2
+fibonacci memoization,MIT Algorithms lecture-15.pdf:2|MIT Algorithms lecture-15.pdf:3
+memoization,MIT Algorithms lecture-15.pdf:3|MIT Algorithms recitation-15.pdf:2
+subset sum,MIT Algorithms lecture-18.pdf:4|MIT Algorithms recitation-18.pdf:1
+graph,MIT Algorithms lecture-9.pdf:1|MIT Algorithms recitation-9.pdf:1
+insertion sort,MIT Algorithms lecture-3.pdf:4|MIT Algorithms recitation-3.pdf:3
+selection sort,MIT Algorithms lecture-3.pdf:3|MIT Algorithms recitation-3.pdf:3
+big o notation,MIT Algorithms recitation-1.pdf:3
+asymptotic notation,MIT Algorithms recitation-1.pdf:3
+bst,MIT Algorithms lecture-6.pdf:4|MIT Algorithms recitation-6.pdf:7
+pq,MIT Algorithms lecture-8.pdf:1|MIT Algorithms recitation-8.pdf:1
+dijkstra time complexity heap,MIT Algorithms lecture-13.pdf:4|MIT Algorithms recitation-13.pdf:2
+Heap,MIT Algorithms lecture-8.pdf:4|MIT Algorithms recitation-8.pdf:3
