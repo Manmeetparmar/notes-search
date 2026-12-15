@@ -30,7 +30,7 @@ def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "eval/questions.csv"
     index, doc_lengths, avg_length = load_index()
     conn = sqlite3.connect("pages.db")
-    questions = load_questions()
+    questions = load_questions(path)
     total_recall, total_rr = 0.0, 0.0
     for query, relevant in questions:
         ranked = search(query, index, doc_lengths, avg_length)
@@ -43,7 +43,7 @@ def main():
             print("MISS:", query)
     conn.close()
     n = len(questions)
-    print(f"\n{n} questions | recall@5 = {total_recall/n:.2f} | MRR = {total_rr/n:.2f}")
+    print(f"\n{path}: {n} questions | recall@5 = {total_recall/n:.2f} | MRR = {total_rr/n:.2f}")
 
 if __name__ == "__main__":
     main()
