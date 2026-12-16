@@ -2,6 +2,7 @@ import csv
 import sqlite3
 import sys
 
+from src import embed
 from src.bm25 import search
 from src.index import load_index
 
@@ -28,12 +29,21 @@ def reciprocal_rank(results,relevant):
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "eval/questions.csv"
-    index, doc_lengths, avg_length = load_index()
+    method = sys.argv[2] if len(sys.argv) > 2 else "bm25"
+    if method == "embed":
+        model = embed.load_model()
+        ids, vectors = embed.load_embeddings()
+        def rank(query):
+            return embed.search(query, model, ids, vectors)
+    else :
+        index, doc_lengths, avg_length = load_index()
+        def rank(query):
+            return search(query, index, doc_lengths, avg_length)
     conn = sqlite3.connect("pages.db")
     questions = load_questions(path)
     total_recall, total_rr = 0.0, 0.0
     for query, relevant in questions:
-        ranked = search(query, index, doc_lengths, avg_length)
+        ranked = rank(query)
         results = [conn.execute("SELECT file, page FROM pages WHERE id = ?",(page_id,)).fetchone() for page_id, _ in ranked]
         r = recall_at_k(results, relevant)
         rr = reciprocal_rank(results, relevant)
@@ -43,7 +53,7 @@ def main():
             print("MISS:", query)
     conn.close()
     n = len(questions)
-    print(f"\n{path}: {n} questions | recall@5 = {total_recall/n:.2f} | MRR = {total_rr/n:.2f}")
+    print(f"\n{path} ({method}): {n} questions | recall@5 = {total_recall/n:.2f} | MRR = {total_rr/n:.2f}")
 
 if __name__ == "__main__":
     main()

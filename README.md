@@ -21,6 +21,8 @@ MIT 6.006 algorithms lecture notes.
 - Deployed on Render with Docker, so anyone can search the notes online. It only redeploys after both CI jobs pass.
 - First feedback round: the page now says which search words aren't in the notes at all (e.g. "quicksort"),
   instead of quietly showing pages that only match the other words.
+- Week 3: embedding search with all-MiniLM-L6-v2 (run with fastembed on ONNX Runtime, no PyTorch),
+  cosine similarity in NumPy, compared with BM25 on both test sets.
 
 
 ## Results
@@ -33,11 +35,12 @@ MIT 6.006 algorithms lecture notes.
 | + plural stemming | 0.63 | 0.61 |
 | + repeated header removed | 0.62 | 0.60 |
 | + "algorithm" label fixed | 0.63 | 0.62 |
+| Embeddings (all-MiniLM-L6-v2, whole page) | 0.71 | 0.67 |
 
 Cleaning fixes made the data correct but barely changed ranking (changes of
 0.01 to 0.02 are about one question). The 2 remaining misses, "DP" and "algo",
-need the search to understand meaning, not just match words. Next step:
-embedding search, compared on the same 30 questions.
+need the search to understand meaning, not just match words. Embedding search (last row) 
+still misses both: the model splits "DP" into "d" + "p" and doesn't know what it stands for.
 
 ### 52 real searches from classmates
 In December 2026 I shared the live site with classmates and logged every search.
@@ -47,6 +50,12 @@ labelled it, and saved it as a second test set: `eval/classmates.csv`.
 | Version | recall@5 | MRR |
 |---|---|---|
 | BM25 | 0.73 | 0.67 |
+| Embeddings (all-MiniLM-L6-v2, whole page) | 0.74 | 0.77 |
+
+Embeddings found heapsort, mergesort, djikstra, SRTBOT and the BST delete page, which BM25 missed.
+They lost on short exact terms: "pq" dropped out of the top 10 and "avl" fell from 1st to 6th.
+The model also reads only the first 256 tokens of a page (about half of a typical page),
+which is the next thing to fix.
 
 These are short keyword searches, which suit word matching, so the score is higher
 than on my own longer questions. Every miss is the right topic in different words:
@@ -61,11 +70,13 @@ What came in and how I sorted it: `notes/feedback.md`.
 pip install -r requirements.txt
 python3 -m src.ingest                  # PDFs in data/ -> pages.db
 python3 -m src.index                   # pages.db -> index.pkl
+python3 -m src.embed                   # pages.db -> embeddings.npz (downloads the 90 MB model once)
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
-python3 -m pytest                      # 33 tests (API tests need index.pkl)
+python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
+python3 -m pytest                      # 35 tests (API tests need index.pkl)
 ```
 Or run everything in Docker (it builds the index inside the image):
 ```

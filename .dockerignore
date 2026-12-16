@@ -6,3 +6,4 @@ __pycache__
 pages.db
 index.pkl
 .DS_Store
+embeddings.npz

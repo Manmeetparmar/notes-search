@@ -223,4 +223,5 @@ __marimo__/
 .streamlit/secrets.toml
 pages.db
 index.pkl
+embeddings.npz
 .DS_Store
