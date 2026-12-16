@@ -3,7 +3,7 @@ import time
 import sqlite3
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from src.bm25 import search
@@ -22,6 +22,10 @@ index, doc_lengths, avg_length = load_index()
 @app.get("/")
 def home():
     return FileResponse("static/index.html")
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots():
+    return "User-agent: *\nAllow: /\n"
 
 @app.get("/health")
 def health():

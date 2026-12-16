@@ -13,3 +13,4 @@ def test_top_pages_ranks_by_cosine_similarity():
     ranked = top_pages(query, ids, vectors, top_k=2)
     assert [page_id for page_id, _ in ranked] == [10, 30]
     assert ranked[0][1] > ranked[1][1]
+    

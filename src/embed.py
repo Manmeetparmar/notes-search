@@ -42,3 +42,4 @@ if __name__ == "__main__":
     ids, vectors = build_embeddings(load_pages(), model)
     save_embeddings(ids, vectors)
     print(f"{len(ids)} pages, {vectors.shape[1]} numbers per page, {time.time() - start:.1f} s")
+    

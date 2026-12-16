@@ -8,6 +8,10 @@ MIT 6.006 algorithms lecture notes.
 **Try it live:** https://notes-search.onrender.com
 (free hosting: if nobody has used it for 15 minutes, the first load can take up to a minute while the server wakes up)
 
+**Testing with an AI assistant:** AI tools may refuse this site. While the free server sleeps, Render answers
+/robots.txt with "Disallow: /" for it, and tools remember that for a while. They also only open links a person
+pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. If a tool refuses, use the site in a browser.
+
 ## Progress
 - Day 1: ingested 39 MIT 6.006 PDFs (lectures + recitations), 236 pages, 2.2 s
 - Day 2: text cleaning (ligatures, hyphenated words, whitespace) and tokenizer, with tests
@@ -76,7 +80,7 @@ uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | sea
 python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
-python3 -m pytest                      # 35 tests (API tests need index.pkl)
+python3 -m pytest                      # 36 tests (API tests need index.pkl)
 ```
 Or run everything in Docker (it builds the index inside the image):
 ```

@@ -71,3 +71,9 @@ def test_k_outside_1_to_50_is_rejected():
     for bad_k in [0, -1, 51]:
         response = client.get("/search", params={"q": "heap", "k": bad_k})
         assert response.status_code == 422
+
+def test_robots_txt_allows_everything():
+    response = client.get("/robots.txt")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/plain")
+    assert response.text == "User-agent: *\nAllow: /\n"
