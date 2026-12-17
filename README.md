@@ -27,6 +27,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   instead of quietly showing pages that only match the other words.
 - Week 3: embedding search with all-MiniLM-L6-v2 (run with fastembed on ONNX Runtime, no PyTorch),
   cosine similarity in NumPy, compared with BM25 on both test sets.
+- Pages split into 100-word chunks (20 words overlap) so the model reads every word, not just the first
+  256 tokens; a page scores as its best chunk.
 
 
 ## Results
@@ -40,6 +42,7 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
 | + repeated header removed | 0.62 | 0.60 |
 | + "algorithm" label fixed | 0.63 | 0.62 |
 | Embeddings (all-MiniLM-L6-v2, whole page) | 0.71 | 0.67 |
+| Embeddings, 100-word chunks | 0.74 | 0.68 |
 
 Cleaning fixes made the data correct but barely changed ranking (changes of
 0.01 to 0.02 are about one question). The 2 remaining misses, "DP" and "algo",
@@ -55,11 +58,15 @@ labelled it, and saved it as a second test set: `eval/classmates.csv`.
 |---|---|---|
 | BM25 | 0.73 | 0.67 |
 | Embeddings (all-MiniLM-L6-v2, whole page) | 0.74 | 0.77 |
+| Embeddings, 100-word chunks | 0.85 | 0.82 |
 
 Embeddings found heapsort, mergesort, djikstra, SRTBOT and the BST delete page, which BM25 missed.
 They lost on short exact terms: "pq" dropped out of the top 10 and "avl" fell from 1st to 6th.
-The model also reads only the first 256 tokens of a page (about half of a typical page),
-which is the next thing to fix.
+The model reads at most 256 tokens and drops the rest, which was about half of my text.
+So I split pages into 100-word chunks with 20 words of overlap and score each page by its best chunk.
+100 words is about 160 tokens (about 200 on formula-heavy pages), so every word is read.
+I picked 100 from that limit, not from these scores: 80 and 120 words gave 0.80 and 0.77 here,
+and moved my own 30 questions up and down, so the test sets are too small to choose between them.
 
 These are short keyword searches, which suit word matching, so the score is higher
 than on my own longer questions. Every miss is the right topic in different words:
@@ -74,13 +81,14 @@ What came in and how I sorted it: `notes/feedback.md`.
 pip install -r requirements.txt
 python3 -m src.ingest                  # PDFs in data/ -> pages.db
 python3 -m src.index                   # pages.db -> index.pkl
-python3 -m src.embed                   # pages.db -> embeddings.npz (downloads the 90 MB model once)
+python3 -m src.embed                   # pages.db -> embeddings.npz, 100-word chunks (downloads the 90 MB model once)
+python3 -m src.embed 120 24            # the same with another chunk size and overlap (in words)
 python3 -m src.search "heap sort"      # top 10 pages in the terminal
 uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | search page at http://127.0.0.1:8000/
 python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
-python3 -m pytest                      # 36 tests (API tests need index.pkl)
+python3 -m pytest                      # 40 tests (API tests need index.pkl)
 ```
 Or run everything in Docker (it builds the index inside the image):
 ```
