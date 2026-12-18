@@ -53,6 +53,11 @@
         <input id="query" type="text" placeholder="e.g. heap sort" autofocus>
         <button type="submit">search</button>
     </form>
+    <p id="modes">
+        Match by:
+        <label><input type="radio" name="mode" value="bm25" checked> exact words</label>
+        <label><input type="radio" name="mode" value="embed"> meaning</label>
+    </p>
     <p id="status"></p>
     <ol id="results"></ol>
 
@@ -94,12 +99,13 @@
             if (q == ""){
                 return;
             }
+            const mode = document.querySelector('input[name="mode"]:checked').value;
             statusLine.textContent = "Searching...";
             resultList.innerHTML = "";
 
             let response, data;
             try{
-                response = await fetch("/search?q=" + encodeURIComponent(q));
+                response = await fetch("/search?q=" + encodeURIComponent(q) + "&mode=" + mode);
                 data = await response.json();
             } catch(error){
                 statusLine.textContent = "Could not reach the server, Is it Running?";
@@ -116,7 +122,7 @@
             }
 
             if (data.results.length === 0) {
-                statusLine.textContent = "No pages matched." + note + " Try different words, or tell me what you were looking for (link above).";
+                statusLine.textContent = "No pages matched." + note + " Try matching by meaning, or tell me what you were looking for (link above).";
                 return;
             }
 
@@ -134,6 +140,12 @@
                 resultList.append(item);
             }
         });
+
+        for (const radio of document.querySelectorAll('input[name="mode"]')) {
+            radio.addEventListener("change", function () {
+                form.requestSubmit();
+            });
+        }
     </script>
 </body>
 

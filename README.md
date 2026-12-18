@@ -29,6 +29,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   cosine similarity in NumPy, compared with BM25 on both test sets.
 - Pages split into 100-word chunks (20 words overlap) so the model reads every word, not just the first
   256 tokens; a page scores as its best chunk.
+- Embedding search is live: "Match by: exact words / meaning" on the page (`/search?mode=embed` in the API).
+  The model is built into the Docker image, so the server never downloads it while running.
 
 
 ## Results
@@ -88,9 +90,9 @@ uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | sea
 python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
-python3 -m pytest                      # 40 tests (API tests need index.pkl)
+python3 -m pytest                      # 42 tests (API tests need index.pkl and embeddings.npz)
 ```
-Or run everything in Docker (it builds the index inside the image):
+Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
 docker build -t notes-search .
 docker run -p 8000:8000 notes-search   # then open http://127.0.0.1:8000/
@@ -100,7 +102,7 @@ docker run -p 8000:8000 notes-search   # then open http://127.0.0.1:8000/
 The PDFs in `data/` are the lecture notes and recitations of
 [MIT 6.006 Introduction to Algorithms, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/).
 They are kept in this repo so the app can be built from it alone.
-`pages.db` and `index.pkl` are built from them and are not committed.
+pages.db, index.pkl and embeddings.npz are built from them and are not committed.
 
 Erik Demaine, Jason Ku, and Justin Solomon. 6.006 Introduction to Algorithms. Spring 2020.
 Massachusetts Institute of Technology: MIT OpenCourseWare, https://ocw.mit.edu/.
@@ -110,3 +112,9 @@ License: [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by
 The live site runs on [Render](https://render.com)'s free tier. Render builds the
 Dockerfile from this repo and redeploys when a push to `main` passes both CI jobs.
 It sends traffic to a new version only after `/health` answers.
+
+The embedding model (90 MB) is downloaded while the image is built and saved inside it.
+`HF_HUB_OFFLINE=1` stops the running server from downloading anything, so a missing model fails
+loudly in CI instead of slowing down every cold start. Measured in Docker at the free tier's limits
+(0.1 CPU, 512 MB): memory went from 37 MB to 192 MB, startup from 6 s to 11 s, and a meaning
+search takes about 5 to 8 ms on the server.

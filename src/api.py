@@ -1,11 +1,13 @@
 import logging
 import time
 import sqlite3
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
+from src import embed
 from src.bm25 import search
 from src.index import load_index
 from src.snippet import make_snippet
@@ -18,6 +20,8 @@ app = FastAPI(title = 'Notes Search')
 app.mount("/pdfs", StaticFiles(directory="data"), name= "pdfs")
 
 index, doc_lengths, avg_length = load_index()
+model = embed.load_model()
+chunk_ids, chunk_vectors = embed.load_embeddings()
 
 @app.get("/")
 def home():
@@ -29,16 +33,19 @@ def robots():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "pages": len(doc_lengths)}
+    return {"status": "ok", "pages": len(doc_lengths), "chunks": len(chunk_ids)}
 
 @app.get("/search")
-def search_notes(q: str, k: int = Query(10, ge=1, le=50)):
+def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", "embed"] = "bm25"):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
     terms = tokenize(q)
     missing = [t for t in terms if t not in index]
     start = time.time()
-    ranked = search(q, index, doc_lengths, avg_length, top_k=k)
+    if mode == "embed":
+        ranked = embed.search(q, model, chunk_ids, chunk_vectors, top_k=k)
+    else:
+        ranked = search(q, index, doc_lengths, avg_length, top_k=k)
     ms = (time.time() - start) * 1000
     conn = sqlite3.connect("pages.db")
     results = []
@@ -47,5 +54,5 @@ def search_notes(q: str, k: int = Query(10, ge=1, le=50)):
         results.append({"file": file, "page": page, "score": round(score, 3), "snippets": make_snippet(text,terms)})
     conn.close()
     top = f"{results[0]['file']} p{results[0]['page']}" if results else "-"
-    logger.info("search q=%r results=%d top=%s ms=%.1f", q, len(results), top, ms)
-    return {"query": q, "terms": terms, "missing": missing, "took_ms": round(ms, 2), "results": results}
+    logger.info("search q=%r mode=%s results=%d top=%s ms=%.1f", q, mode, len(results), top, ms)
+    return {"query": q, "mode": mode, "terms": terms, "missing": missing, "took_ms": round(ms, 2), "results": results}

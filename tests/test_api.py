@@ -3,8 +3,8 @@ import logging
 
 import pytest
 
-if not os.path.exists("index.pkl"):
-    pytest.skip("needs pages.db and index.pkl: run ingest and index first", allow_module_level=True)
+if not (os.path.exists("index.pkl") and os.path.exists("embeddings.npz")):
+    pytest.skip("needs pages.db, index.pkl and embeddings.npz: run ingest, index and embed first", allow_module_level=True)
 
 from fastapi.testclient import TestClient   # noqa: E402
 
@@ -40,6 +40,7 @@ def test_home_page_has_search_box():
     assert 'id="search-form' in response.text
     assert 'CC BY-NC-SA' in response.text
     assert 'id="feedback"' in response.text
+    assert 'name="mode"' in response.text
 
 def test_missing_pdf_gives_404():
     response = client.get("/pdfs/no-such-file.pdf")
@@ -77,3 +78,14 @@ def test_robots_txt_allows_everything():
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/plain")
     assert response.text == "User-agent: *\nAllow: /\n"
+
+def test_meaning_search_finds_a_word_the_notes_never_use():
+    exact = client.get("/search", params={"q": "heapsort"}).json()
+    meaning = client.get("/search", params={"q": "heapsort", "mode": "embed"}).json()
+    assert exact["results"] == []
+    assert meaning["mode"] == "embed"
+    assert meaning["results"][0]["file"] == "MIT Algorithms lecture-8.pdf"
+
+def test_unknown_mode_is_rejected():
+    response = client.get("/search", params={"q": "heap", "mode": "magic"})
+    assert response.status_code == 422

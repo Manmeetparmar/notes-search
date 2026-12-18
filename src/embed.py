@@ -69,5 +69,3 @@ if __name__ == "__main__":
     ids, vectors = build_embeddings(load_pages(), model, size, overlap)
     save_embeddings(ids, vectors)
     print(f"{len(np.unique(ids))} pages, {len(ids)} chunks of {size} words ({overlap} overlap), {time.time() - start:.1f} s")
-
-    
