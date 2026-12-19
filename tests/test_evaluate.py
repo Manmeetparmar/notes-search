@@ -3,7 +3,7 @@ import sqlite3
 
 import pytest
 
-from src.evaluate import load_questions, recall_at_k, reciprocal_rank
+from src.evaluate import first_hit_rank, load_questions, recall_at_k, reciprocal_rank
 
 RELEVANT = {("lec8.pdf", 5), ("lec8.pdf", 6)}
 
@@ -22,6 +22,10 @@ def test_reciprocal_rank_uses_first_hit():
 
 def test_reciprocal_rank_is_zero_when_nothing_found():
     assert reciprocal_rank([("x.pdf", 1)], RELEVANT) == 0.0
+
+def test_first_hit_rank_counts_from_1_and_is_none_when_nothing_found():
+    assert first_hit_rank([("x.pdf", 1), ("lec8.pdf", 6)], RELEVANT) == 2
+    assert first_hit_rank([("x.pdf", 1)], RELEVANT) is None
 
 @pytest.mark.skipif(not os.path.exists("pages.db"), reason="needs pages.db: run ingest first")
 def test_every_label_is_a_real_page():

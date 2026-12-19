@@ -21,30 +21,41 @@ def recall_at_k(results, relevant, k=5):
     found = sum(1 for page in results[:k] if page in relevant)
     return found / len(relevant)
 
-def reciprocal_rank(results,relevant):
+def first_hit_rank(results, relevant):
     for rank, page in enumerate(results, start=1):
         if page in relevant:
-            return 1 / rank
-    return 0.0
+            return rank
+    return None
 
-def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else "eval/questions.csv"
-    method = sys.argv[2] if len(sys.argv) > 2 else "bm25"
+def reciprocal_rank(results,relevant):
+    rank = first_hit_rank(results, relevant)
+    return 1.0 / rank if rank is not None else 0.0
+
+def make_ranker(method):
     if method == "embed":
         model = embed.load_model()
         ids, vectors = embed.load_embeddings()
         def rank(query):
             return embed.search(query, model, ids, vectors)
-    else :
+    else:
         index, doc_lengths, avg_length = load_index()
         def rank(query):
             return search(query, index, doc_lengths, avg_length)
+    return rank
+
+def to_pages(conn, ranked):
+    return [conn.execute("SELECT file, page FROM pages WHERE id = ?", (page_id,)).fetchone() for page_id, _ in ranked]
+
+
+def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else "eval/questions.csv"
+    method = sys.argv[2] if len(sys.argv) > 2 else "bm25"
+    rank = make_ranker(method)
     conn = sqlite3.connect("pages.db")
     questions = load_questions(path)
     total_recall, total_rr = 0.0, 0.0
     for query, relevant in questions:
-        ranked = rank(query)
-        results = [conn.execute("SELECT file, page FROM pages WHERE id = ?",(page_id,)).fetchone() for page_id, _ in ranked]
+        results = to_pages(conn, rank(query))
         r = recall_at_k(results, relevant)
         rr = reciprocal_rank(results, relevant)
         total_recall += r

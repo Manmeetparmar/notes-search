@@ -31,6 +31,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   256 tokens; a page scores as its best chunk.
 - Embedding search is live: "Match by: exact words / meaning" on the page (`/search?mode=embed` in the API).
   The model is built into the Docker image, so the server never downloads it while running.
+- Compared the two methods question by question (`src/compare.py`): embeddings win more often,
+  but BM25 still wins on exact terms like "pq".
 
 
 ## Results
@@ -78,6 +80,22 @@ I kept every labelled search, not only the misses: a test set made only of BM25'
 failures would make any new method look better by default.
 What came in and how I sorted it: `notes/feedback.md`.
 
+### Question by question
+Averages hide which searches each method gets right, so `src/compare.py` runs both on every
+question and compares the rank of the first right page.
+
+| Test set | Embeddings better | BM25 better | Same rank | Neither in top 10 | MRR if I always picked the better one |
+|---|---|---|---|---|---|
+| My 30 questions | 10 | 6 | 12 | 2 | 0.79 (BM25 0.62, embeddings 0.68) |
+| 52 classmates' searches | 18 | 6 | 27 | 1 | 0.87 (BM25 0.67, embeddings 0.82) |
+
+Embeddings win on misspellings, joined-up words and different wording: heapsort, djikstra,
+mergesort, SRTBOT, binary search tree delete. BM25 wins when the search uses an exact word
+the right page uses: "pq" (the model doesn't know it means priority queue) and long, specific
+searches like "Dijkstra priority queue running time with a binary heap". Neither finds "DP"
+or "algo". Each method wins searches the other loses, so combining them should beat both.
+That's next: hybrid search.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -90,7 +108,8 @@ uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | sea
 python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
-python3 -m pytest                      # 42 tests (API tests need index.pkl and embeddings.npz)
+python3 -m src.compare eval/classmates.csv          # both methods, question by question
+python3 -m pytest                      # 46 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
