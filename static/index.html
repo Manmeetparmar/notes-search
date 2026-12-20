@@ -100,6 +100,7 @@
                 return;
             }
             const mode = document.querySelector('input[name="mode"]:checked').value;
+            history.replaceState(null, "", "?q=" + encodeURIComponent(q) + "&mode=" + mode);
             statusLine.textContent = "Searching...";
             resultList.innerHTML = "";
 
@@ -145,6 +146,15 @@
             radio.addEventListener("change", function () {
                 form.requestSubmit();
             });
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("q")) {
+            queryBox.value = params.get("q");
+            if (params.get("mode") === "embed") {
+                document.querySelector('input[value="embed"]').checked = true;
+            }
+            form.requestSubmit();
         }
     </script>
 </body>

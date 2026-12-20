@@ -89,3 +89,8 @@ def test_meaning_search_finds_a_word_the_notes_never_use():
 def test_unknown_mode_is_rejected():
     response = client.get("/search", params={"q": "heap", "mode": "magic"})
     assert response.status_code == 422
+
+def test_shared_link_opens_the_search_page():
+    response = client.get("/", params= {"q": "heapsort", "mode": "embed"})
+    assert response.status_code == 200
+    assert 'id="search-form' in response.text

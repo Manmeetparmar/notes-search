@@ -7,6 +7,7 @@ MIT 6.006 algorithms lecture notes.
 
 **Try it live:** https://notes-search.onrender.com
 (free hosting: if nobody has used it for 15 minutes, the first load can take up to a minute while the server wakes up)
+Every search has its own link, e.g. [heapsort, matched by meaning](https://notes-search.onrender.com/?q=heapsort&mode=embed).
 
 **Testing with an AI assistant:** AI tools may refuse this site. While the free server sleeps, Render answers
 /robots.txt with "Disallow: /" for it, and tools remember that for a while. They also only open links a person
@@ -33,6 +34,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   The model is built into the Docker image, so the server never downloads it while running.
 - Compared the two methods question by question (`src/compare.py`): embeddings win more often,
   but BM25 still wins on exact terms like "pq".
+- Every search is a shareable link (`/?q=heapsort&mode=embed`): the page reads the search from the address,
+  and updates the address after each search without adding steps to the Back button.
 
 
 ## Results
@@ -109,7 +112,7 @@ python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 46 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 47 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
