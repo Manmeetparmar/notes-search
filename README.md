@@ -9,6 +9,10 @@ MIT 6.006 algorithms lecture notes.
 (free hosting: if nobody has used it for 15 minutes, the first load can take up to a minute while the server wakes up)
 Every search has its own link, e.g. [heapsort, matched by meaning](https://notes-search.onrender.com/?q=heapsort&mode=embed).
 
+**Demo (under 2 minutes):** "heapsort" by exact words finds nothing; by meaning, the heap sort page comes first.
+
+https://github.com/user-attachments/assets/750917485-59e4a5ee-2ea3-42eb-b3f0-3e26ce839a48
+
 **Testing with an AI assistant:** AI tools may refuse this site. While the free server sleeps, Render answers
 /robots.txt with "Disallow: /" for it, and tools remember that for a while. They also only open links a person
 pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. If a tool refuses, use the site in a browser.
