@@ -4,6 +4,7 @@ import sys
 
 from src import embed
 from src.bm25 import search
+from src.hybrid import fuse
 from src.index import load_index
 
 def load_questions(path = "eval/questions.csv"):
@@ -32,7 +33,12 @@ def reciprocal_rank(results,relevant):
     return 1.0 / rank if rank is not None else 0.0
 
 def make_ranker(method):
-    if method == "embed":
+    if method == "hybrid":
+        rank_embed = make_ranker("embed")
+        rank_bm25 = make_ranker("bm25")
+        def rank(query):
+            return fuse([rank_embed(query), rank_bm25(query)])
+    elif method == "embed":
         model = embed.load_model()
         ids, vectors = embed.load_embeddings()
         def rank(query):

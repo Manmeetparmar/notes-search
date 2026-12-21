@@ -1,0 +1,25 @@
+import pytest
+
+from src.hybrid import fuse
+
+def test_page_in_both_lists_comes_first():
+    embed = [(2, 0.9), (3, 0.8)]
+    bm25 = [(1, 9.0), (2, 5.0)]
+    ranked = fuse([embed, bm25])
+    assert [page_id for page_id, _ in ranked] == [2, 1, 3]
+
+def test_score_adds_one_over_k_plus_rank_from_each_list():
+    page_id, score = fuse([[(7, 0.5)], [(7, 12.0)]])[0]
+    assert page_id == 7
+    assert score == pytest.approx(1 / 61 + 1 / 61)
+
+def test_only_the_order_matters_not_the_scores():
+    assert fuse([[(1, 50.0), (2, 0.1)]]) == fuse([[(1, 0.6), (2, 0.59)]])
+
+def test_page_found_by_one_method_is_kept():
+    ranked = fuse([[(4, 0.6), (5, 0.5)], []])
+    assert [page_id for page_id, _ in ranked] == [4, 5]
+
+def test_on_a_tie_the_first_list_wins():
+    ranked = fuse([[(1, 0.9)], [(2, 8.0)]])
+    assert [page_id for page_id, _ in ranked] == [1, 2]
