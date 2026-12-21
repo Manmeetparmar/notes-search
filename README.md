@@ -11,7 +11,7 @@ Every search has its own link, e.g. [heapsort, matched by meaning](https://notes
 
 **Demo (under 2 minutes):** "heapsort" by exact words finds nothing; by meaning, the heap sort page comes first.
 
-https://github.com/user-attachments/assets/750917485-59e4a5ee-2ea3-42eb-b3f0-3e26ce839a48
+https://github.com/user-attachments/assets/59e4a5ee-2ea3-42eb-b3f0-3e26ce839a48
 
 **Testing with an AI assistant:** AI tools may refuse this site. While the free server sleeps, Render answers
 /robots.txt with "Disallow: /" for it, and tools remember that for a while. They also only open links a person
