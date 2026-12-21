@@ -40,6 +40,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   but BM25 still wins on exact terms like "pq".
 - Every search is a shareable link (`/?q=heapsort&mode=embed`): the page reads the search from the address,
   and updates the address after each search without adding steps to the Back button.
+- Hybrid search, first try: reciprocal rank fusion of the BM25 and embedding rankings (`src/hybrid.py`).
+  About level with embeddings alone so far (see Results).
 
 
 ## Results
@@ -54,6 +56,7 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
 | + "algorithm" label fixed | 0.63 | 0.62 |
 | Embeddings (all-MiniLM-L6-v2, whole page) | 0.71 | 0.67 |
 | Embeddings, 100-word chunks | 0.74 | 0.68 |
+| Hybrid: BM25 + embeddings, reciprocal rank fusion | 0.72 | 0.67 |
 
 Cleaning fixes made the data correct but barely changed ranking (changes of
 0.01 to 0.02 are about one question). The 2 remaining misses, "DP" and "algo",
@@ -70,6 +73,7 @@ labelled it, and saved it as a second test set: `eval/classmates.csv`.
 | BM25 | 0.73 | 0.67 |
 | Embeddings (all-MiniLM-L6-v2, whole page) | 0.74 | 0.77 |
 | Embeddings, 100-word chunks | 0.85 | 0.82 |
+| Hybrid: BM25 + embeddings, reciprocal rank fusion | 0.83 | 0.83 |
 
 Embeddings found heapsort, mergesort, djikstra, SRTBOT and the BST delete page, which BM25 missed.
 They lost on short exact terms: "pq" dropped out of the top 10 and "avl" fell from 1st to 6th.
@@ -103,6 +107,21 @@ searches like "Dijkstra priority queue running time with a binary heap". Neither
 or "algo". Each method wins searches the other loses, so combining them should beat both.
 That's next: hybrid search.
 
+### Hybrid search, first try
+`src/hybrid.py` merges the two top-10 lists with reciprocal rank fusion (RRF): a page gets
+1/(60 + rank) from each list it is in, and pages are sorted by the total. It uses positions,
+not scores, because BM25 scores and cosine similarities are on different scales. 60 is the
+usual value from the paper that introduced RRF (Cormack et al., 2009); I didn't tune it.
+
+It comes out about level with embeddings alone (tables above), far from the 0.87 that picking
+the better method for each search would give. With 60, a page in both lists always scores at
+least 2/70, more than any page in only one list (at most 1/61), so every page both methods
+found comes first. That helps when both find the right page ("Dijkstra running time": 2nd to
+1st) and rescues "pq" (outside the top 10 to 6th). But when only one method finds it, it sinks:
+"binary search tree delete" falls from 4th to 8th, and "sorting", 7th by BM25, drops out of
+the top 10. Next is deciding how much to trust each method. A change of 0.01 is about one
+search here, so I'll add more test searches before tuning anything.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -115,8 +134,9 @@ uvicorn src.api:app --reload           # API at http://127.0.0.1:8000/docs | sea
 python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
+python3 -m src.evaluate eval/classmates.csv hybrid  # BM25 + embeddings, merged by rank
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 47 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 52 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
