@@ -3,7 +3,7 @@ from collections import defaultdict
 RRF_K = 60
 
 def fuse(rankings, weights=None, top_k=10, k=RRF_K):
-    if weights == None:
+    if weights is None:
         weights = [1] * len(rankings)
     scores = defaultdict(float)
     for ranking, weight in zip(rankings, weights, strict=True):

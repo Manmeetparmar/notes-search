@@ -42,6 +42,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   and updates the address after each search without adding steps to the Back button.
 - Hybrid search, first try: reciprocal rank fusion of the BM25 and embedding rankings (`src/hybrid.py`).
   About level with embeddings alone so far (see Results).
+- 30 held-out test searches on topics the first two sets barely cover, committed before running any method on
+  them. The hybrid's embedding weight is tuned only on the other 82 searches (`src/tune.py`).
 
 
 ## Results
@@ -122,6 +124,28 @@ found comes first. That helps when both find the right page ("Dijkstra running t
 the top 10. Next is deciding how much to trust each method. A change of 0.01 is about one
 search here, so I'll add more test searches before tuning anything.
 
+### Tuning the hybrid, and a held-out test
+The first two test sets label 85 of the 197 pages, mostly popular topics. So I added 30 more searches on
+topics they barely cover (`eval/heldout.csv`; now 138 pages are labelled): 10 keyword searches, 10 full
+questions and 10 casual ones. They were drafted with an AI tool, and three that didn't match their pages
+were rewritten. I committed the file before running any method on it.
+
+`src/tune.py` tries different weights for the embedding list on the other 82 searches. Weight 4 was best
+(MRR 0.788, against 0.769 with equal weights and 0.768 for embeddings alone), but 3 to 10 are nearly the
+same. Then I ran the held-out set once:
+
+| 30 held-out searches | recall@5 | MRR |
+|---|---|---|
+| BM25 | 0.68 | 0.74 |
+| Embeddings, 100-word chunks | 0.82 | 0.81 |
+| Hybrid, equal weights | 0.82 | 0.83 |
+| Hybrid, embedding weight 4 | 0.78 | 0.87 |
+
+With weight 4, the first right page is higher than with embeddings alone on 5 searches and lower on 1, so
+MRR goes up from 0.81 to 0.87. The cost is recall@5: on 3 searches a right page drops out of the top 5.
+The 82 tuning searches show the same pattern, but smaller (MRR 0.77 to 0.79, recall@5 0.81 to 0.80).
+30 searches are too few to be sure, so I read this as a good sign, not proof.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -135,8 +159,10 @@ python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
 python3 -m src.evaluate eval/classmates.csv hybrid  # BM25 + embeddings, merged by rank
+python3 -m src.tune                    # tries embedding weights on the 82 tuning searches
+python3 -m src.evaluate eval/heldout.csv hybrid 4   # held-out searches, embedding weight 4
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 52 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 55 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
