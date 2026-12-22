@@ -23,3 +23,13 @@ def test_page_found_by_one_method_is_kept():
 def test_on_a_tie_the_first_list_wins():
     ranked = fuse([[(1, 0.9)], [(2, 8.0)]])
     assert [page_id for page_id, _ in ranked] == [1, 2]
+
+def test_a_bigger_weight_makes_that_list_count_more():
+    embed = [(1, 0.9), (2, 0.8)]
+    bm25 = [(2, 9.0), (1, 5.0), (3, 1.0)]
+    assert fuse([embed, bm25], weights=[1, 3])[0][0] == 2
+    assert fuse([embed, bm25], weights=[3, 1])[0][0] == 1
+
+def test_every_list_needs_a_weight():
+    with pytest.raises(ValueError):
+        fuse([[(1, 0.9)], [(2, 8.0)]], weights=[3])

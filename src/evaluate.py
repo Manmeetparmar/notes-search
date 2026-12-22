@@ -32,12 +32,12 @@ def reciprocal_rank(results,relevant):
     rank = first_hit_rank(results, relevant)
     return 1.0 / rank if rank is not None else 0.0
 
-def make_ranker(method):
+def make_ranker(method, embed_weight=1):
     if method == "hybrid":
         rank_embed = make_ranker("embed")
         rank_bm25 = make_ranker("bm25")
         def rank(query):
-            return fuse([rank_embed(query), rank_bm25(query)])
+            return fuse([rank_embed(query), rank_bm25(query)], weights=[embed_weight, 1])
     elif method == "embed":
         model = embed.load_model()
         ids, vectors = embed.load_embeddings()
@@ -56,7 +56,8 @@ def to_pages(conn, ranked):
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "eval/questions.csv"
     method = sys.argv[2] if len(sys.argv) > 2 else "bm25"
-    rank = make_ranker(method)
+    embed_weight = float(sys.argv[3]) if len(sys.argv) > 3 else 1
+    rank = make_ranker(method, embed_weight)
     conn = sqlite3.connect("pages.db")
     questions = load_questions(path)
     total_recall, total_rr = 0.0, 0.0
