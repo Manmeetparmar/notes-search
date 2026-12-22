@@ -30,9 +30,19 @@ def test_first_hit_rank_counts_from_1_and_is_none_when_nothing_found():
 @pytest.mark.skipif(not os.path.exists("pages.db"), reason="needs pages.db: run ingest first")
 def test_every_label_is_a_real_page():
     conn = sqlite3.connect("pages.db")
-    for path in ["eval/questions.csv", "eval/classmates.csv"]:
+    for path in ["eval/questions.csv", "eval/classmates.csv", "eval/heldout.csv"]:
         for query, relevant in load_questions(path):
             for file, page in relevant:
                 row = conn.execute("SELECT 1 FROM pages WHERE file = ? AND page = ?", (file, page)).fetchone()
                 assert row is not None, f"{path}: '{query}' points to {file} page {page}, which is not in pages.db"
     conn.close()
+
+def test_heldout_searches_are_not_in_the_tuning_sets():
+    tuning = set()
+    for path in ["eval/questions.csv", "eval/classmates.csv"]:
+        for query, _ in load_questions(path):
+            tuning.add(query.lower())
+    heldout = [query.lower() for query, _ in load_questions("eval/heldout.csv")]
+    assert "" not in heldout
+    assert len(heldout) == len(set(heldout)) == 30
+    assert tuning.isdisjoint(heldout)

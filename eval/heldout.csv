@@ -1,0 +1,31 @@
+query,relevant
+word RAM operations,MIT Algorithms lecture-1.pdf:3|MIT Algorithms recitation-1.pdf:4
+How can I show that an algorithm always gives the right answer?,MIT Algorithms lecture-1.pdf:2|MIT Algorithms recitation-1.pdf:2
+how do I find two people in a group who share a birthday?,MIT Algorithms lecture-1.pdf:4|MIT Algorithms recitation-1.pdf:1|MIT Algorithms recitation-1.pdf:5
+linked list operations,MIT Algorithms lecture-2.pdf:3|MIT Algorithms recitation-2.pdf:4
+Why does finding an item using comparisons need logarithmic time in the worst case?,MIT Algorithms lecture-4.pdf:1|MIT Algorithms lecture-4.pdf:2|MIT Algorithms recitation-4.pdf:1|MIT Algorithms recitation-4.pdf:2
+how can I look up an item straight from its key instead of checking everything?,MIT Algorithms lecture-4.pdf:2|MIT Algorithms recitation-4.pdf:3
+universal hashing,MIT Algorithms lecture-4.pdf:4|MIT Algorithms recitation-4.pdf:5
+What order should I visit the nodes in a tree?,MIT Algorithms lecture-6.pdf:2|MIT Algorithms recitation-6.pdf:2
+how do I get the next node after this one in a search tree?,MIT Algorithms lecture-6.pdf:2|MIT Algorithms recitation-6.pdf:2|MIT Algorithms recitation-6.pdf:3
+data structure augmentation,MIT Algorithms lecture-7.pdf:5|MIT Algorithms recitation-7.pdf:4
+How can a heap be stored in an array while keeping the tree structure?,MIT Algorithms lecture-8.pdf:3|MIT Algorithms recitation-8.pdf:3
+how do I sort a list quickly when the items are already almost in order?,MIT Algorithms recitation-8.pdf:7
+BFS DFS connectivity,MIT Algorithms lecture-10.pdf:3|MIT Algorithms recitation-10.pdf:2
+How are the costs on edges stored in a graph?,MIT Algorithms lecture-11.pdf:1|MIT Algorithms recitation-11.pdf:1
+why do we keep updating distances as we move through a graph?,MIT Algorithms lecture-11.pdf:3|MIT Algorithms recitation-11.pdf:2|MIT Algorithms recitation-11.pdf:3
+edge reweighting,MIT Algorithms lecture-14.pdf:2|MIT Algorithms lecture-14.pdf:3|MIT Algorithms recitation-14.pdf:2
+How can I choose the best strategy for this bowling problem?,MIT Algorithms lecture-15.pdf:6|MIT Algorithms lecture-15.pdf:7
+so we're taking turns picking coins from the ends how do I get the most money?,MIT Algorithms lecture-16.pdf:6|MIT Algorithms lecture-16.pdf:7
+arithmetic parenthesization,MIT Algorithms lecture-17.pdf:4
+How do I find the cheapest sequence of fingers to use when playing a piano piece?,MIT Algorithms lecture-17.pdf:5|MIT Algorithms lecture-17.pdf:6
+how should I cut a rod into pieces to make the most money?,MIT Algorithms lecture-18.pdf:2|MIT Algorithms lecture-18.pdf:3
+pseudopolynomial time,MIT Algorithms lecture-18.pdf:6|MIT Algorithms recitation-19.pdf:1
+What is a certificate and how does it prove that a problem belongs to NP?,MIT Algorithms lecture-19.pdf:2|MIT Algorithms recitation-19.pdf:2|MIT Algorithms recitation-19.pdf:3
+how do you turn one problem into another to show that it's hard?,MIT Algorithms lecture-19.pdf:3|MIT Algorithms recitation-19.pdf:3|MIT Algorithms recitation-19.pdf:4
+decidability,MIT Algorithms lecture-19.pdf:1|MIT Algorithms recitation-19.pdf:2
+How can I find a consecutive part of an array with the largest sum?,MIT Algorithms recitation-16.pdf:1|MIT Algorithms recitation-16.pdf:2
+how many edits does it take to turn one word into another?,MIT Algorithms recitation-16.pdf:2|MIT Algorithms recitation-16.pdf:3
+text justification,MIT Algorithms recitation-15.pdf:4|MIT Algorithms recitation-15.pdf:5
+How can I split these numbers into two groups with the same total?,MIT Algorithms recitation-18.pdf:2
+how do I place ships on the grid to cover the most treasure?,MIT Algorithms recitation-17.pdf:1|MIT Algorithms recitation-17.pdf:2
