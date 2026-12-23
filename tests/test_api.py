@@ -1,5 +1,6 @@
 import os
 import logging
+import sqlite3
 
 import pytest
 
@@ -9,6 +10,8 @@ if not (os.path.exists("index.pkl") and os.path.exists("embeddings.npz")):
 from fastapi.testclient import TestClient   # noqa: E402
 
 from src.api import app    # noqa: E402
+from src.evaluate import make_ranker, to_pages   # noqa: E402
+from src.hybrid import EMBED_WEIGHT   # noqa: E402
 
 client = TestClient(app)
 
@@ -94,3 +97,18 @@ def test_shared_link_opens_the_search_page():
     response = client.get("/", params= {"q": "heapsort", "mode": "embed"})
     assert response.status_code == 200
     assert 'id="search-form' in response.text
+
+def test_hybrid_mode_gives_the_ranking_i_measured():
+    rank = make_ranker("hybrid", EMBED_WEIGHT)
+    conn = sqlite3.connect("pages.db")
+    for query in ["pq", "heapsort", "dijkstra"]:
+        data = client.get("/search", params={"q": query, "mode": "hybrid"}).json()
+        live = [(result["file"], result["page"]) for result in data["results"]]
+        assert live == to_pages(conn, rank(query))
+    conn.close()
+
+def test_top_3_hybrid_results_are_the_first_3_of_the_top_10():
+    top_10 = client.get("/search", params={"q": "pq", "mode": "hybrid", "k": 10}).json()["results"]
+    top_3 = client.get("/search", params={"q": "pq", "mode": "hybrid", "k": 3}).json()["results"]
+    assert len(top_10) == 10
+    assert top_3 == top_10[:3]

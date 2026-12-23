@@ -1,6 +1,8 @@
 from collections import defaultdict
 
 RRF_K = 60
+EMBED_WEIGHT = 4
+POOL = 10
 
 def fuse(rankings, weights=None, top_k=10, k=RRF_K):
     if weights is None:

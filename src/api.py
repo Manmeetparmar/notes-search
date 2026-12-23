@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from src import embed
 from src.bm25 import search
+from src.hybrid import EMBED_WEIGHT, POOL, fuse
 from src.index import load_index
 from src.snippet import make_snippet
 from src.text import tokenize
@@ -36,7 +37,7 @@ def health():
     return {"status": "ok", "pages": len(doc_lengths), "chunks": len(chunk_ids)}
 
 @app.get("/search")
-def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", "embed"] = "bm25"):
+def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", "embed", "hybrid"] = "bm25"):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
     terms = tokenize(q)
@@ -44,6 +45,11 @@ def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", 
     start = time.time()
     if mode == "embed":
         ranked = embed.search(q, model, chunk_ids, chunk_vectors, top_k=k)
+    elif mode == "hybrid":
+        depth = max(k, POOL)
+        by_meaning = embed.search(q, model, chunk_ids, chunk_vectors, top_k=depth)
+        by_words = search(q, index, doc_lengths, avg_length, top_k=depth)
+        ranked = fuse([by_meaning, by_words], weights= [EMBED_WEIGHT, 1], top_k=k)
     else:
         ranked = search(q, index, doc_lengths, avg_length, top_k=k)
     ms = (time.time() - start) * 1000
