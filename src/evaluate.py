@@ -60,18 +60,20 @@ def main():
     rank = make_ranker(method, embed_weight)
     conn = sqlite3.connect("pages.db")
     questions = load_questions(path)
-    total_recall, total_rr = 0.0, 0.0
+    total_recall, total_rr, first = 0.0, 0.0, 0
     for query, relevant in questions:
         results = to_pages(conn, rank(query))
         r = recall_at_k(results, relevant)
         rr = reciprocal_rank(results, relevant)
         total_recall += r
         total_rr += rr
+        if rr == 1.0:
+            first += 1
         if rr == 0.0:
             print("MISS:", query)
     conn.close()
     n = len(questions)
-    print(f"\n{path} ({method}): {n} questions | recall@5 = {total_recall/n:.2f} | MRR = {total_rr/n:.2f}")
+    print(f"\n{path} ({method}): {n} questions | recall@5 = {total_recall/n:.2f} | MRR = {total_rr/n:.2f} | right page first: {first}")
 
 if __name__ == "__main__":
     main()

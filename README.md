@@ -44,6 +44,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   About level with embeddings alone so far (see Results).
 - 30 held-out test searches on topics the first two sets barely cover, committed before running any method on
   them. The hybrid's embedding weight is tuned only on the other 82 searches (`src/tune.py`).
+- Hybrid search is live and is the page's default: "Match by: both / exact words / meaning" (`/search?mode=hybrid`
+  in the API). A test checks that the site gives the same ranking that `src/evaluate.py` measures.
 
 
 ## Results
@@ -62,7 +64,7 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
 
 Cleaning fixes made the data correct but barely changed ranking (changes of
 0.01 to 0.02 are about one question). The 2 remaining misses, "DP" and "algo",
-need the search to understand meaning, not just match words. Embedding search (last row) 
+need the search to understand meaning, not just match words. Embedding search
 still misses both: the model splits "DP" into "d" + "p" and doesn't know what it stands for.
 
 ### 52 real searches from classmates
@@ -146,6 +148,21 @@ MRR goes up from 0.81 to 0.87. The cost is recall@5: on 3 searches a right page 
 The 82 tuning searches show the same pattern, but smaller (MRR 0.77 to 0.79, recall@5 0.81 to 0.80).
 30 searches are too few to be sure, so I read this as a good sign, not proof.
 
+### Why the page now searches with both
+The page used to open on exact words (BM25), so anyone who didn't touch the switch got only that. The table compares
+that old default with the hybrid (embedding weight 4). "First" counts searches where the top result is a right page:
+
+| Test set | BM25: first | Hybrid: first | BM25: MRR | Hybrid: MRR |
+|---|---|---|---|---|
+| My 30 questions | 14 | 16 | 0.62 | 0.67 |
+| 52 classmates' searches | 27 | 41 | 0.67 | 0.86 |
+| 30 held-out searches | 20 | 24 | 0.74 | 0.87 |
+
+The weight was tuned on the first two sets, so the held-out row is the fair one. Two costs: a search takes a few
+milliseconds instead of under 0.1, and it always returns 10 pages, even for a word the notes don't contain. The page
+still says "Not in these notes: ..." in that case. The API's default is still `mode=bm25`, so old API links
+give the same results as before.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -159,10 +176,11 @@ python3 -m src.evaluate                # recall@5 and MRR on my 30 questions
 python3 -m src.evaluate eval/classmates.csv   # the same on 52 real searches
 python3 -m src.evaluate eval/classmates.csv embed   # the same with embedding search
 python3 -m src.evaluate eval/classmates.csv hybrid  # BM25 + embeddings, merged by rank
+python3 -m src.evaluate eval/classmates.csv hybrid 4   # the same with embedding weight 4, as on the live site
 python3 -m src.tune                    # tries embedding weights on the 82 tuning searches
 python3 -m src.evaluate eval/heldout.csv hybrid 4   # held-out searches, embedding weight 4
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 55 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 57 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
