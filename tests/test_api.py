@@ -43,7 +43,7 @@ def test_home_page_has_search_box():
     assert 'id="search-form' in response.text
     assert 'CC BY-NC-SA' in response.text
     assert 'id="feedback"' in response.text
-    assert 'name="mode"' in response.text
+    assert 'value="hybrid" checked' in response.text
 
 def test_missing_pdf_gives_404():
     response = client.get("/pdfs/no-such-file.pdf")

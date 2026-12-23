@@ -55,7 +55,8 @@
     </form>
     <p id="modes">
         Match by:
-        <label><input type="radio" name="mode" value="bm25" checked> exact words</label>
+        <label><input type="radio" name="mode" value="hybrid" checked> both</label>
+        <label><input type="radio" name="mode" value="bm25"> exact words</label>
         <label><input type="radio" name="mode" value="embed"> meaning</label>
     </p>
     <p id="status"></p>
@@ -151,8 +152,10 @@
         const params = new URLSearchParams(window.location.search);
         if (params.has("q")) {
             queryBox.value = params.get("q");
-            if (params.get("mode") === "embed") {
-                document.querySelector('input[value="embed"]').checked = true;
+            for (const radio of document.querySelectorAll('input[name="mode"]')) {
+                if (radio.value === params.get("mode")) {
+                    radio.checked = true;
+                }
             }
             form.requestSubmit();
         }
