@@ -11,5 +11,5 @@ def test_a_gap_on_most_searches_is_above_zero():
 
 def test_a_gap_that_comes_from_one_search_could_be_luck():
     low, high = interval([1.0] + [0.0] * 29)
-    assert low == 0 
+    assert low == 0
     assert high > 0
