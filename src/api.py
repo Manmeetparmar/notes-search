@@ -49,7 +49,7 @@ def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", 
         depth = max(k, POOL)
         by_meaning = embed.search(q, model, chunk_ids, chunk_vectors, top_k=depth)
         by_words = search(q, index, doc_lengths, avg_length, top_k=depth)
-        ranked = fuse([by_meaning, by_words], weights= [EMBED_WEIGHT, 1], top_k=k)
+        ranked = fuse([by_meaning, by_words], weights=[EMBED_WEIGHT, 1], top_k=k)
     else:
         ranked = search(q, index, doc_lengths, avg_length, top_k=k)
     ms = (time.time() - start) * 1000

@@ -4,7 +4,7 @@ import sys
 
 from src import embed
 from src.bm25 import search
-from src.hybrid import fuse
+from src.hybrid import fuse, POOL
 from src.index import load_index
 
 def load_questions(path = "eval/questions.csv"):
@@ -36,17 +36,19 @@ def make_ranker(method, embed_weight=1):
     if method == "hybrid":
         rank_embed = make_ranker("embed")
         rank_bm25 = make_ranker("bm25")
-        def rank(query):
-            return fuse([rank_embed(query), rank_bm25(query)], weights=[embed_weight, 1])
+        def rank(query, top_k=10):
+            by_meaning = rank_embed(query, POOL)
+            by_words = rank_bm25(query, POOL)
+            return fuse([by_meaning, by_words], weights=[embed_weight, 1], top_k=top_k)
     elif method == "embed":
         model = embed.load_model()
         ids, vectors = embed.load_embeddings()
-        def rank(query):
-            return embed.search(query, model, ids, vectors)
+        def rank(query, top_k=10):
+            return embed.search(query, model, ids, vectors, top_k=top_k)
     else:
         index, doc_lengths, avg_length = load_index()
-        def rank(query):
-            return search(query, index, doc_lengths, avg_length)
+        def rank(query, top_k=10):
+            return search(query, index, doc_lengths, avg_length,top_k=top_k)
     return rank
 
 def to_pages(conn, ranked):

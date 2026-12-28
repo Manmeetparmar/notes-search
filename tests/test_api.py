@@ -112,3 +112,9 @@ def test_top_3_hybrid_results_are_the_first_3_of_the_top_10():
     top_3 = client.get("/search", params={"q": "pq", "mode": "hybrid", "k": 3}).json()["results"]
     assert len(top_10) == 10
     assert top_3 == top_10[:3]
+
+def test_asking_for_more_results_does_not_change_the_first_10():
+    top_10 = client.get("/search", params={"q": "dijkstra", "mode": "hybrid", "k": 10}).json()["results"]
+    top_50 = client.get("/search", params={"q": "dijkstra", "mode": "hybrid", "k": 50}).json()["results"]
+    assert len(top_50) == 50
+    assert top_50[:10] == top_10
