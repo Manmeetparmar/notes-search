@@ -21,8 +21,7 @@ def report(name, gaps):
     verdict = "not proven" if low <= 0 <= high else "clear gap"
     print(f"{name:<8} {np.mean(gaps):+.3f}   95% interval {low:+.3f} to {high:+.3f}   {verdict}")
 
-def main():
-    method_a, method_b, paths = sys.argv[1], sys.argv[2], sys.argv[3:]
+def collect_gaps(method_a, method_b, paths):
     rank_a = make_ranker(method_a, EMBED_WEIGHT)
     rank_b = make_ranker(method_b, EMBED_WEIGHT)
     conn = sqlite3.connect("pages.db")
@@ -34,6 +33,11 @@ def main():
             rr_gaps.append(reciprocal_rank(pages_a, relevant) - reciprocal_rank(pages_b, relevant))
             recall_gaps.append(recall_at_k(pages_a, relevant) - recall_at_k(pages_b, relevant))
     conn.close()
+    return rr_gaps, recall_gaps
+
+def main():
+    method_a, method_b, paths = sys.argv[1], sys.argv[2], sys.argv[3:]
+    rr_gaps, recall_gaps = collect_gaps(method_a, method_b, paths)
     print(f"{method_a} minus {method_b}, {len(rr_gaps)} searches")
     report("MRR", rr_gaps)
     report("recall@5", recall_gaps)
