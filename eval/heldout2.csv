@@ -1,11 +1,11 @@
 query,relevant
 last in first out,MIT Algorithms lecture-2.pdf:1|MIT Algorithms recitation-2.pdf:1
  sequence of items,MIT Algorithms lecture-2.pdf:1|MIT Algorithms recitation-2.pdf:1
-Asymptotic notations,MIT Algorithms recitation-1.pdf:3|MIT Algorithms recitation-1.pdf:6|MIT Algorithms lecture-1.pdf:2
+exponential functions,MIT Algorithms recitation-1.pdf:3|MIT Algorithms recitation-1.pdf:6|MIT Algorithms lecture-1.pdf:2
 in place sorting,MIT Algorithms lecture-3.pdf:2|MIT Algorithms recitation-3.pdf:3|MIT Algorithms lecture-8.pdf:5|MIT Algorithms recitation-8.pdf:5
 substitution method,MIT Algorithms lecture-3.pdf:2|MIT Algorithms recitation-3.pdf:5
 height of tree,MIT Algorithms lecture-6.pdf:2|MIT Algorithms recitation-6.pdf:1
-handshake lemma,MIT Algorithms lecture-9.pdf:2|MIT Algorithms recitation-9.pdf:1
+Degree of a node,MIT Algorithms lecture-9.pdf:2|MIT Algorithms recitation-9.pdf:1
 directed and undirected graphs,MIT Algorithms lecture-9.pdf:1|MIT Algorithms recitation-9.pdf:1
 Handshaking lemma,MIT Algorithms lecture-9.pdf:2
 Back and forward edges,MIT Algorithms recitation-10.pdf:2

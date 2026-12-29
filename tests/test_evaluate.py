@@ -4,6 +4,7 @@ import sqlite3
 import pytest
 
 from src.evaluate import first_hit_rank, load_questions, recall_at_k, reciprocal_rank
+from src.text import tokenize
 
 RELEVANT = {("lec8.pdf", 5), ("lec8.pdf", 6)}
 
@@ -41,9 +42,9 @@ def test_heldout_searches_are_new():
     seen = set()
     for path in ["eval/questions.csv", "eval/classmates.csv"]:
         for query, _ in load_questions(path):
-            seen.add(query.strip().lower())
+            seen.add(" ".join(tokenize(query)))
     for path, size in [("eval/heldout.csv", 30), ("eval/heldout2.csv", 60)]:
-        queries = [query.strip().lower() for query, _ in load_questions(path)]
+        queries = [" ".join(tokenize(query)) for query, _ in load_questions(path)]
         assert "" not in queries
         assert len(queries) == len(set(queries)) == size
         assert seen.isdisjoint(queries)
