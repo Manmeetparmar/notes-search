@@ -1,0 +1,61 @@
+query,relevant
+last in first out,MIT Algorithms lecture-2.pdf:1|MIT Algorithms recitation-2.pdf:1
+ sequence of items,MIT Algorithms lecture-2.pdf:1|MIT Algorithms recitation-2.pdf:1
+Asymptotic notations,MIT Algorithms recitation-1.pdf:3|MIT Algorithms recitation-1.pdf:6|MIT Algorithms lecture-1.pdf:2
+in place sorting,MIT Algorithms lecture-3.pdf:2|MIT Algorithms recitation-3.pdf:3|MIT Algorithms lecture-8.pdf:5|MIT Algorithms recitation-8.pdf:5
+substitution method,MIT Algorithms lecture-3.pdf:2|MIT Algorithms recitation-3.pdf:5
+height of tree,MIT Algorithms lecture-6.pdf:2|MIT Algorithms recitation-6.pdf:1
+handshake lemma,MIT Algorithms lecture-9.pdf:2|MIT Algorithms recitation-9.pdf:1
+directed and undirected graphs,MIT Algorithms lecture-9.pdf:1|MIT Algorithms recitation-9.pdf:1
+Handshaking lemma,MIT Algorithms lecture-9.pdf:2
+Back and forward edges,MIT Algorithms recitation-10.pdf:2
+Fibonacci Heap,MIT Algorithms lecture-13.pdf:4|MIT Algorithms recitation-13.pdf:3|MIT Algorithms recitation-13.pdf:5
+priority queue sorting,MIT Algorithms lecture-8.pdf:1|MIT Algorithms recitation-8.pdf:1|MIT Algorithms lecture-8.pdf:2
+all pair shortest path,MIT Algorithms lecture-14.pdf:1|MIT Algorithms recitation-14.pdf:1|MIT Algorithms lecture-17.pdf:3
+hash table code,MIT Algorithms recitation-4.pdf:6|MIT Algorithms recitation-4.pdf:7
+dynamic array python code,MIT Algorithms recitation-2.pdf:7
+Binary tree,MIT Algorithms lecture-6.pdf:1|MIT Algorithms recitation-6.pdf:1
+AVL tree sort,MIT Algorithms lecture-7.pdf:5|MIT Algorithms lecture-8.pdf:2
+Jigsaw puzzle,MIT Algorithms lecture-19.pdf:4
+Randomized Algorithms,MIT Algorithms lecture-20.pdf:2
+NP problems,MIT Algorithms lecture-19.pdf:2|MIT Algorithms recitation-19.pdf:2|MIT Algorithms recitation-19.pdf:3
+Why does inserting into the middle of an array take linear time?,MIT Algorithms lecture-2.pdf:2|MIT Algorithms recitation-2.pdf:3
+How do I check whether an array contains duplicates?,MIT Algorithms recitation-4.pdf:8
+How do I convert an array into a balanced binary tree in linear time?,MIT Algorithms recitation-6.pdf:6
+How many rotations does it take to convert one binary tree into another?,MIT Algorithms lecture-7.pdf:2
+Where is the minimum element stored in a max heap?,MIT Algorithms recitation-8.pdf:6
+What is the difference between insertion sort and selection sort?,MIT Algorithms recitation-3.pdf:3|MIT Algorithms lecture-5.pdf:4
+How do I find the kth element in a binary search tree?,MIT Algorithms lecture-6.pdf:4|MIT Algorithms lecture-7.pdf:5|MIT Algorithms recitation-7.pdf:7
+Why does Dijkstra fail when some edges have negative weight?,MIT Algorithms lecture-13.pdf:1|MIT Algorithms recitation-13.pdf:1|MIT Algorithms recitation-13.pdf:2
+When does a shortest path not exist in a weighted graph?,MIT Algorithms lecture-11.pdf:2|MIT Algorithms recitation-11.pdf:2
+Can I use BFS instead of Dijkstra if all the edge weights are equal?,MIT Algorithms lecture-11.pdf:2|MIT Algorithms recitation-11.pdf:1
+How can Bellman-Ford run in O(V) space?,MIT Algorithms lecture-12.pdf:4|MIT Algorithms recitation-12.pdf:1
+Can relaxing edges in the wrong order take exponential time?,MIT Algorithms recitation-11.pdf:4
+How do I print the actual shortest path after running BFS?,MIT Algorithms lecture-9.pdf:3|MIT Algorithms recitation-9.pdf:4
+What is the difference between dynamic programming and divide and conquer?,MIT Algorithms lecture-15.pdf:1|MIT Algorithms recitation-15.pdf:1
+When does it help to add extra subproblems to a DP solution?,MIT Algorithms lecture-16.pdf:8
+What is the difference between strongly and weakly polynomial time?,MIT Algorithms lecture-18.pdf:3|MIT Algorithms lecture-18.pdf:6
+What are the different algorithm design techniques?,MIT Algorithms lecture-1.pdf:4|MIT Algorithms lecture-15.pdf:1|MIT Algorithms lecture-20.pdf:1
+Can you sort a list of strings in linear time?,MIT Algorithms recitation-5.pdf:4
+What should I study after an introductory algorithms course?,MIT Algorithms lecture-20.pdf:2|MIT Algorithms lecture-20.pdf:3
+How can a set data structure handle duplicate keys?,MIT Algorithms lecture-8.pdf:6
+how do i know if my linked list has a loop in it,MIT Algorithms recitation-2.pdf:8
+me and two friends live in different places what's the best spot to meet,MIT Algorithms recitation-12.pdf:3
+is there a way to drive across the city and avoid the traffic cameras,MIT Algorithms recitation-13.pdf:5
+what's the best way to win more rounds of blackjack,MIT Algorithms recitation-15.pdf:2|MIT Algorithms recitation-15.pdf:3
+need to split these numbers into 2 piles so the totals are almost the same,MIT Algorithms recitation-18.pdf:2|MIT Algorithms recitation-18.pdf:4
+how do i join up points around a circle without any of the lines crossing,MIT Algorithms recitation-17.pdf:3|MIT Algorithms recitation-17.pdf:4
+how do i work out which fingers to use for chords on guitar,MIT Algorithms lecture-17.pdf:7
+how do i line everyone up so a club head always comes before their members,MIT Algorithms recitation-10.pdf:3
+i have a long row of 0s and 1s that keeps changing how do i count the 1s quickly,MIT Algorithms recitation-7.pdf:10
+will computers ever be able to fully solve chess,MIT Algorithms lecture-19.pdf:3|MIT Algorithms recitation-19.pdf:4|MIT Algorithms lecture-19.pdf:1
+how do i find the shortest route that uses an odd number of roads,MIT Algorithms recitation-9.pdf:4
+i deleted most of my array is it still taking up all that memory,MIT Algorithms lecture-2.pdf:4|MIT Algorithms recitation-2.pdf:6
+how do i sort a list by surname and then by first name when surnames match,MIT Algorithms lecture-5.pdf:3|MIT Algorithms recitation-5.pdf:3
+how do i add a node to a binary tree without messing up the order,MIT Algorithms lecture-6.pdf:3|MIT Algorithms recitation-6.pdf:3|MIT Algorithms recitation-6.pdf:7
+how would you even turn a rubiks cube into a graph,MIT Algorithms lecture-9.pdf:1
+got two sorted lists what's the quickest way to combine them into one,MIT Algorithms lecture-3.pdf:5|MIT Algorithms recitation-3.pdf:4
+how do i fill my bag with the most valuable stuff if i can take the same thing again and again,MIT Algorithms recitation-18.pdf:4
+so many tasks waiting how does the computer pick which one runs next,MIT Algorithms lecture-8.pdf:1
+what happens when fibonacci numbers get too big to fit in an int,MIT Algorithms lecture-15.pdf:3
+how do i add something to a heap without breaking it,MIT Algorithms lecture-8.pdf:4|MIT Algorithms recitation-8.pdf:3|MIT Algorithms recitation-8.pdf:4

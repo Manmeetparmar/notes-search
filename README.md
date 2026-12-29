@@ -50,6 +50,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   clear on the 82 tuning searches and just misses on the 30 held-out ones.
 - The hybrid now merges the top 50 of each list instead of the top 10, so asking the API for more results never
   changes the first ones.
+- 60 more held-out searches (`eval/heldout2.csv`), not scored yet. I wrote the 20 keyword ones, and an AI tool
+  drafted the other 40.
 
 ## Results
 
@@ -180,7 +182,33 @@ them, and do that 10,000 times. The middle 95% of those averages is the interval
 
 The hybrid clearly beats BM25 on the tuning searches. The held-out gap is nearly as big, but 30 searches are just too
 few to confirm it. I can't claim that the hybrid beats embeddings alone. The weight was tuned on the 82 searches, so
-those rows are slightly kind to the hybrid. Next: more held-out searches.
+those rows are slightly kind to the hybrid.
+
+### 60 more held-out searches, not scored yet
+30 searches were too few, so `eval/heldout2.csv` adds 20 keyword searches, 20 full questions and 20 casual ones
+(now 174 pages are labelled). I wrote the keyword searches. The other 40 were drafted with an AI tool that had
+already read the notes and the results above, so they may not sound like real students. The tool also checked the
+labels against the PDFs, and the labels of 14 searches were corrected before any method was run on them.
+
+### How many searches are enough?
+`src/howmany.py` answers this before I collect anything. It treats the gaps on the 82 tuning searches as typical,
+draws a test set of a given size from them 1,000 times, and counts how often the interval is above 0:
+
+| Searches | Chance of a clear win over BM25 | Over embeddings |
+|---|---|---|
+| 30 | 58% | 20% |
+| 60 | 85% | 23% |
+| 100 | 97% | 27% |
+| 400 | 100% | 69% |
+
+So my first 30 were only a bit better than a coin flip, and 60 is enough for BM25 (80% is the usual target). A win
+over embeddings would need more than 400, so I'm not trying to show one.
+
+**The plan, committed before running anything on the new set:** `eval/heldout2.csv` has 60 new searches, 20 keyword
+searches, 20 full questions and 20 casual ones. An AI tool picked the topics and their right pages, and I wrote the
+searches. There is one main test, run once: MRR, hybrid minus BM25, on these 60 alone. If the 95% interval is above
+0, I call the gap proven. If it isn't, I say so and don't add more searches until it is. The first 30 aren't mixed
+in, because I've already seen their result.
 
 ### Merging 50 pages from each list, not 10
 The hybrid used to merge the top 10 of each list, or more if someone asked the API for more results. That was a bug:
