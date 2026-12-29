@@ -50,8 +50,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   clear on the 82 tuning searches and just misses on the 30 held-out ones.
 - The hybrid now merges the top 50 of each list instead of the top 10, so asking the API for more results never
   changes the first ones.
-- 60 more held-out searches (`eval/heldout2.csv`), not scored yet. I wrote the 20 keyword ones, and an AI tool
-  drafted the other 40.
+- Worked out how many test searches are needed (`src/howmany.py`), then ran one test, planned in advance, on 60 new
+  held-out searches (`eval/heldout2.csv`). The hybrid clearly beats BM25 there too, and ties with embeddings on MRR.
 
 ## Results
 
@@ -184,7 +184,7 @@ The hybrid clearly beats BM25 on the tuning searches. The held-out gap is nearly
 few to confirm it. I can't claim that the hybrid beats embeddings alone. The weight was tuned on the 82 searches, so
 those rows are slightly kind to the hybrid.
 
-### 60 more held-out searches, not scored yet
+### 60 more held-out searches
 30 searches were too few, so `eval/heldout2.csv` adds 20 keyword searches, 20 full questions and 20 casual ones
 (now 174 pages are labelled). I wrote the keyword searches. The other 40 were drafted with an AI tool that had
 already read the notes and the results above, so they may not sound like real students. The tool also checked the
@@ -205,10 +205,30 @@ So my first 30 were only a bit better than a coin flip, and 60 is enough for BM2
 over embeddings would need more than 400, so I'm not trying to show one.
 
 **The plan, committed before running anything on the new set:** `eval/heldout2.csv` has 60 new searches, 20 keyword
-searches, 20 full questions and 20 casual ones. An AI tool picked the topics and their right pages, and I wrote the
-searches. There is one main test, run once: MRR, hybrid minus BM25, on these 60 alone. If the 95% interval is above
-0, I call the gap proven. If it isn't, I say so and don't add more searches until it is. The first 30 aren't mixed
-in, because I've already seen their result.
+searches, 20 full questions and 20 casual ones (the section above says who wrote them). There is one main test, run
+once: MRR, hybrid minus BM25, on these 60 alone. If the 95% interval is above 0, I call the gap proven. If it isn't,
+I say so and don't add more searches until it is. The first 30 aren't mixed in, because I've already seen their
+result.
+
+### Result on the 60 new searches
+| Method | recall@5 | MRR | Right page first |
+|---|---|---|---|
+| BM25 | 0.63 | 0.63 | 32 |
+| Embeddings, 100-word chunks | 0.71 | 0.76 | 39 |
+| Hybrid, embedding weight 4 | 0.76 | 0.76 | 38 |
+
+| Hybrid compared with | MRR gap | 95% interval | Verdict |
+|---|---|---|---|
+| BM25 (the main test) | +0.132 | +0.035 to +0.228 | clear gap |
+| Embeddings | +0.000 | -0.045 to +0.048 | not proven |
+
+The main test is a clear gap: the hybrid beats BM25 on searches that played no part in tuning. The gap is smaller on
+the 20 keyword searches I wrote (+0.09) than on the 40 AI-drafted ones (+0.15). Keyword searches also suit BM25
+better, so I can't say which of the two is the reason.
+
+The hybrid does not beat embeddings alone. Its lead of 0.045 on the first 30 searches doesn't show up here, so I
+don't count on it. It is still the page's default, because it isn't measurably worse either and I won't change it
+over noise.
 
 ### Merging 50 pages from each list, not 10
 The hybrid used to merge the top 10 of each list, or more if someone asked the API for more results. That was a bug:
@@ -236,9 +256,11 @@ python3 -m src.evaluate eval/classmates.csv hybrid  # BM25 + embeddings, merged 
 python3 -m src.evaluate eval/classmates.csv hybrid 4   # the same with embedding weight 4, as on the live site
 python3 -m src.tune                    # tries embedding weights and pool sizes on the 82 tuning searches
 python3 -m src.bootstrap hybrid bm25 eval/heldout.csv   # could the gap between two methods be luck?
+python3 -m src.bootstrap hybrid bm25 eval/heldout2.csv  # the main test, on the 60 new searches
+python3 -m src.howmany hybrid bm25 eval/questions.csv eval/classmates.csv   # how many searches would show the gap?
 python3 -m src.evaluate eval/heldout.csv hybrid 4   # held-out searches, embedding weight 4
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 61 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 64 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
