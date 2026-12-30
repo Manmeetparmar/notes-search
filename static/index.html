@@ -122,6 +122,9 @@
             if (data.missing.length > 0) {
                 note = " Not in these notes: " + data.missing.join(", ") + ".";
             }
+            if (data.searched !== data.query){
+                note += ' Searched for "' + data.searched + '".';
+            }
 
             if (data.results.length === 0) {
                 statusLine.textContent = "No pages matched." + note + " Try matching by meaning, or tell me what you were looking for (link above).";
