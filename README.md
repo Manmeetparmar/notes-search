@@ -52,6 +52,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   changes the first ones.
 - Worked out how many test searches are needed (`src/howmany.py`), then ran one test, planned in advance, on 60 new
   held-out searches (`eval/heldout2.csv`). The hybrid clearly beats BM25 there too, and ties with embeddings on MRR.
+- Short searches like "pq" and "dp" now work: a search that is only a short form is swapped for its full words,
+  and the page says so. Longer searches are left alone, because swapping there made results slightly worse.
 
 ## Results
 
@@ -240,6 +242,29 @@ I chose 50 to fix that, not for the score. On the tuning searches MRR stayed at 
 0.815. On the held-out set, run once after choosing 50, recall@5 stayed at 0.78 and MRR went from 0.87 to 0.86. The
 tables in "Hybrid search, first try" and "Tuning the hybrid, and a held-out test" were measured with 10.
 
+### Short searches like "pq" and "dp"
+The hybrid still missed "pq", "dp" and "algo". The notes introduce BFS, DFS and DAG next to their full names, but
+never these three, so neither method could link them. `src/hybrid.py` now has a small list of full names. If the
+whole search is one of these short forms, it is swapped. "Exact words" still searches for exactly what was typed.
+
+My first version swapped short forms inside longer searches too. The 82 tuning searches gave both versions the same
+score, because only one longer search there has a short form. So I took the 12 tuning searches that contain the full
+words and retyped them with the short form (`eval/shortforms.csv`):
+
+| 12 retyped searches | recall@5 | MRR |
+|---|---|---|
+| Before | 0.69 | 0.69 |
+| Every short form swapped | 0.78 | 0.67 |
+| Swapped only if it's the whole search | 0.78 | 0.79 |
+
+On the 82 tuning searches MRR goes from 0.788 to 0.827 and recall@5 from 0.815 to 0.852. That is not evidence that
+new searches get better: the whole gain comes from four searches ("DP", "dp", "algo" and "pq"), and I wrote the list
+because I saw them fail. What I can say is that nothing else changes. No held-out search is only a short form (a test
+checks this), so the held-out results above still hold. The tuning-set numbers in the sections above are from before
+this change.
+
+Still open: "what is dp" is a longer search, so it isn't swapped, and the right page isn't in its top 10.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -259,8 +284,9 @@ python3 -m src.bootstrap hybrid bm25 eval/heldout.csv   # could the gap between 
 python3 -m src.bootstrap hybrid bm25 eval/heldout2.csv  # the main test, on the 60 new searches
 python3 -m src.howmany hybrid bm25 eval/questions.csv eval/classmates.csv   # how many searches would show the gap?
 python3 -m src.evaluate eval/heldout.csv hybrid 4   # held-out searches, embedding weight 4
+python3 -m src.evaluate eval/shortforms.csv hybrid 4   # 12 tuning searches retyped with pq, dp and algo
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 64 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 68 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
