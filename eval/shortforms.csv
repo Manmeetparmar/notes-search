@@ -1,0 +1,13 @@
+query,relevant
+how does Dijkstra's algo work,MIT Algorithms lecture-13.pdf:2|MIT Algorithms lecture-13.pdf:3|MIT Algorithms recitation-13.pdf:1
+Dijkstra pq running time with a binary heap,MIT Algorithms lecture-13.pdf:4|MIT Algorithms recitation-13.pdf:4
+how does Johnson's algo solve all pairs shortest paths,MIT Algorithms lecture-14.pdf:2|MIT Algorithms lecture-14.pdf:3|MIT Algorithms lecture-14.pdf:4
+dp SRTBOT steps for solving a problem,MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+top down memoization vs bottom up dp,MIT Algorithms lecture-15.pdf:3|MIT Algorithms recitation-15.pdf:2
+longest increasing subsequence dp,MIT Algorithms lecture-16.pdf:4|MIT Algorithms lecture-16.pdf:5
+Floyd Warshall dp recurrence,MIT Algorithms lecture-17.pdf:3
+subset sum dp problem and recurrence,MIT Algorithms lecture-18.pdf:4
+algo,MIT Algorithms lecture-1.pdf:1|MIT Algorithms recitation-1.pdf:1
+dijkstras algo,MIT Algorithms lecture-13.pdf:2|MIT Algorithms lecture-13.pdf:3|MIT Algorithms recitation-13.pdf:1
+dp,MIT Algorithms lecture-15.pdf:4|MIT Algorithms recitation-15.pdf:1
+pq decrease key,MIT Algorithms lecture-13.pdf:2|MIT Algorithms recitation-13.pdf:3

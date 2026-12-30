@@ -1,6 +1,7 @@
 import pytest
 
-from src.hybrid import fuse
+from src.hybrid import fuse, spell_out
+from src.evaluate import load_questions
 
 def test_page_in_both_lists_comes_first():
     embed = [(2, 0.9), (3, 0.8)]
@@ -33,3 +34,17 @@ def test_a_bigger_weight_makes_that_list_count_more():
 def test_every_list_needs_a_weight():
     with pytest.raises(ValueError):
         fuse([[(1, 0.9)], [(2, 8.0)]], weights=[3])
+
+def test_a_short_form_on_its_own_is_spelled_out():
+    assert spell_out("pq") == "priority queue"
+    assert spell_out("DP") == "dynamic programming"
+    assert spell_out("algos") == "algorithm"
+
+def test_longer_searches_are_not_changed():
+    assert spell_out("Dijkstra pq running time") == "Dijkstra pq running time"
+    assert spell_out("heap sort") == "heap sort"
+
+def test_heldout_searches_are_not_changed():
+    for path in ["eval/heldout.csv", "eval/heldout2.csv"]:
+        for query, _ in load_questions(path):
+            assert spell_out(query) == query

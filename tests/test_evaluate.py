@@ -31,7 +31,7 @@ def test_first_hit_rank_counts_from_1_and_is_none_when_nothing_found():
 @pytest.mark.skipif(not os.path.exists("pages.db"), reason="needs pages.db: run ingest first")
 def test_every_label_is_a_real_page():
     conn = sqlite3.connect("pages.db")
-    for path in ["eval/questions.csv", "eval/classmates.csv", "eval/heldout.csv", "eval/heldout2.csv"]:
+    for path in ["eval/questions.csv", "eval/classmates.csv", "eval/heldout.csv", "eval/heldout2.csv", "eval/shortforms.csv"]:
         for query, relevant in load_questions(path):
             for file, page in relevant:
                 row = conn.execute("SELECT 1 FROM pages WHERE file = ? AND page = ?", (file, page)).fetchone()

@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from src import embed
 from src.bm25 import search
-from src.hybrid import EMBED_WEIGHT, POOL, fuse
+from src.hybrid import EMBED_WEIGHT, POOL, fuse, spell_out
 from src.index import load_index
 from src.snippet import make_snippet
 from src.text import tokenize
@@ -40,15 +40,16 @@ def health():
 def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", "embed", "hybrid"] = "bm25"):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
-    terms = tokenize(q)
+    searched = spell_out (q) if mode == "hybrid" else q
+    terms = tokenize(searched)
     missing = [t for t in terms if t not in index]
     start = time.time()
     if mode == "embed":
         ranked = embed.search(q, model, chunk_ids, chunk_vectors, top_k=k)
     elif mode == "hybrid":
         depth = max(k, POOL)
-        by_meaning = embed.search(q, model, chunk_ids, chunk_vectors, top_k=depth)
-        by_words = search(q, index, doc_lengths, avg_length, top_k=depth)
+        by_meaning = embed.search(searched, model, chunk_ids, chunk_vectors, top_k=depth)
+        by_words = search(searched, index, doc_lengths, avg_length, top_k=depth)
         ranked = fuse([by_meaning, by_words], weights=[EMBED_WEIGHT, 1], top_k=k)
     else:
         ranked = search(q, index, doc_lengths, avg_length, top_k=k)
@@ -61,4 +62,4 @@ def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", 
     conn.close()
     top = f"{results[0]['file']} p{results[0]['page']}" if results else "-"
     logger.info("search q=%r mode=%s results=%d top=%s ms=%.1f", q, mode, len(results), top, ms)
-    return {"query": q, "mode": mode, "terms": terms, "missing": missing, "took_ms": round(ms, 2), "results": results}
+    return {"query": q, "searched": searched, "mode": mode, "terms": terms, "missing": missing, "took_ms": round(ms, 2), "results": results}

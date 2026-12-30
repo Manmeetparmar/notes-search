@@ -118,3 +118,11 @@ def test_asking_for_more_results_does_not_change_the_first_10():
     top_50 = client.get("/search", params={"q": "dijkstra", "mode": "hybrid", "k": 50}).json()["results"]
     assert len(top_50) == 50
     assert top_50[:10] == top_10
+
+def test_only_both_mode_spells_out_short_forms():
+    both = client.get("/search", params={"q": "pq", "mode": "hybrid"}).json()
+    exact = client.get("/search", params={"q": "pq", "mode": "bm25"}).json()
+    assert both["query"] == "pq"
+    assert both["searched"] == "priority queue"
+    assert both["terms"] == ["priority", "queue"]
+    assert exact["searched"] == "pq"

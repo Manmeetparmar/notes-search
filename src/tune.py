@@ -1,7 +1,7 @@
 import sqlite3
 
 from src.evaluate import load_questions, to_pages, reciprocal_rank, make_ranker, recall_at_k
-from src.hybrid import fuse, EMBED_WEIGHT, POOL
+from src.hybrid import fuse, EMBED_WEIGHT, POOL, spell_out
 
 TUNING_SETS = ["eval/questions.csv", "eval/classmates.csv"]
 EMBED_WEIGHTS = [1, 2, 3, 4, 5, 7, 10]
@@ -22,6 +22,7 @@ def main():
     searches = []
     for path in TUNING_SETS:
         for query, relevant in load_questions(path):
+            query = spell_out(query)
             searches.append((rank_embed(query, max(POOLS)), rank_bm25(query, max(POOLS)), relevant))
     conn = sqlite3.connect("pages.db")
     print(f"tuning on {len(searches)} searches")

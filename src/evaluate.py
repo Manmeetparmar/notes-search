@@ -4,7 +4,7 @@ import sys
 
 from src import embed
 from src.bm25 import search
-from src.hybrid import fuse, POOL
+from src.hybrid import fuse, POOL, spell_out
 from src.index import load_index
 
 def load_questions(path = "eval/questions.csv"):
@@ -37,6 +37,7 @@ def make_ranker(method, embed_weight=1):
         rank_embed = make_ranker("embed")
         rank_bm25 = make_ranker("bm25")
         def rank(query, top_k=10):
+            query = spell_out(query)
             by_meaning = rank_embed(query, POOL)
             by_words = rank_bm25(query, POOL)
             return fuse([by_meaning, by_words], weights=[embed_weight, 1], top_k=top_k)
