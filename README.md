@@ -54,6 +54,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   held-out searches (`eval/heldout2.csv`). The hybrid clearly beats BM25 there too, and ties with embeddings on MRR.
 - Short searches like "pq" and "dp" now work: a search that is only a short form is swapped for its full words,
   and the page says so. Longer searches are left alone, because swapping there made results slightly worse.
+- "what is dp" now works like "dp". Measured how question wording changes each method (`src/rephrase.py`): BM25 drops
+  a lot, embeddings hardly at all.
 
 ## Results
 
@@ -263,7 +265,26 @@ because I saw them fail. What I can say is that nothing else changes. No held-ou
 checks this), so the held-out results above still hold. The tuning-set numbers in the sections above are from before
 this change.
 
-Still open: "what is dp" is a longer search, so it isn't swapped, and the right page isn't in its top 10.
+Questions such as "what is dp" or "full form of pq" are now swapped too: asking words ("what", "does", "mean", ...)
+are ignored when looking for a short form. "what is dp" went from 32nd to 1st. No tuning or held-out search changes.
+
+### Does it matter how you ask?
+"what is heapsort" should find the same page as "heapsort". `src/rephrase.py` rewords the 71 keyword searches of the
+tuning sets and measures MRR again:
+
+| Wording | BM25 | Embeddings | Hybrid |
+|---|---|---|---|
+| as typed | 0.65 | 0.77 | 0.83 |
+| what is ... | 0.55 | 0.79 | 0.80 |
+| how does ... work | 0.60 | 0.76 | 0.79 |
+| what does ... mean | 0.47 | 0.79 | 0.78 |
+| tell me about ... | 0.45 | 0.76 | 0.75 |
+
+Embeddings hardly notice. BM25 treats "tell" as a rare, important word, because only 2 pages contain it, and that
+pulls the hybrid down too. I tried dropping asking words from the BM25 half: the reworded searches improve (0.75 to
+0.79 for "tell me about ..."), but a script made those, and on the 82 real searches only two move, one up and one
+down. It would also change 52 of the 90 held-out searches, which I can't use for a fair test again. So it isn't live.
+It needs new real searches first.
 
 ## How to run
 ```
@@ -285,8 +306,9 @@ python3 -m src.bootstrap hybrid bm25 eval/heldout2.csv  # the main test, on the 
 python3 -m src.howmany hybrid bm25 eval/questions.csv eval/classmates.csv   # how many searches would show the gap?
 python3 -m src.evaluate eval/heldout.csv hybrid 4   # held-out searches, embedding weight 4
 python3 -m src.evaluate eval/shortforms.csv hybrid 4   # 12 tuning searches retyped with pq, dp and algo
+python3 -m src.rephrase                # the same searches reworded as questions, all three methods
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 68 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 71 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
