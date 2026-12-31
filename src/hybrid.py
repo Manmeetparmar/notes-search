@@ -6,10 +6,13 @@ RRF_K = 60
 EMBED_WEIGHT = 4
 POOL = 50
 SHORT_FORMS = {"algo": "algorithm", "dp": "dynamic programming", "pq": "priority queue"}
+ASKING_WORDS = set(tokenize("what how does do explain define mean meaning stand full form work tell me about"))
+
+def main_words(query):
+    return " ".join(word for word in tokenize(query) if word not in ASKING_WORDS)
 
 def spell_out(query):
-    words = " ".join(tokenize(query))
-    return SHORT_FORMS.get(words, query)
+    return SHORT_FORMS.get(main_words(query), query)
 
 def fuse(rankings, weights=None, top_k=10, k=RRF_K):
     if weights is None:

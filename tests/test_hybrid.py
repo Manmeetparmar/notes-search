@@ -44,6 +44,14 @@ def test_longer_searches_are_not_changed():
     assert spell_out("Dijkstra pq running time") == "Dijkstra pq running time"
     assert spell_out("heap sort") == "heap sort"
 
+def test_asking_words_around_a_short_form_are_ignored():
+    for query in ["what is dp", "what does dp mean", "full form of dp", "What's DP?"]:
+        assert spell_out(query) == "dynamic programming"
+
+def test_a_longer_question_about_a_short_form_is_not_changed():
+    for query in ["what is the running time of dp", "how does dijkstra work", "what is"]:
+        assert spell_out(query) == query
+
 def test_heldout_searches_are_not_changed():
     for path in ["eval/heldout.csv", "eval/heldout2.csv"]:
         for query, _ in load_questions(path):

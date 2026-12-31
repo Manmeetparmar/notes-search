@@ -40,7 +40,7 @@ def health():
 def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", "embed", "hybrid"] = "bm25"):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
-    searched = spell_out (q) if mode == "hybrid" else q
+    searched = spell_out(q) if mode == "hybrid" else q
     terms = tokenize(searched)
     missing = [t for t in terms if t not in index]
     start = time.time()
