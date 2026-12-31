@@ -5,6 +5,7 @@ import pytest
 
 from src.evaluate import first_hit_rank, load_questions, recall_at_k, reciprocal_rank
 from src.text import tokenize
+from src.rephrase import is_keywords
 
 RELEVANT = {("lec8.pdf", 5), ("lec8.pdf", 6)}
 
@@ -49,3 +50,7 @@ def test_heldout_searches_are_new():
         assert len(queries) == len(set(queries)) == size
         assert seen.isdisjoint(queries)
         seen.update(queries)
+
+def test_questions_are_not_counted_as_keyword_searches():
+    assert is_keywords("heap sort")
+    assert not is_keywords("How does BFS work")
