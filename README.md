@@ -56,6 +56,8 @@ pastes into the chat, e.g. https://notes-search.onrender.com/search?q=heapsort. 
   and the page says so. Longer searches are left alone, because swapping there made results slightly worse.
 - "what is dp" now works like "dp". Measured how question wording changes each method (`src/rephrase.py`): BM25 drops
   a lot, embeddings hardly at all.
+- Searches from a shared link are now marked in the log, and `src/readlog.py` turns the log into a list of new real
+  searches. The next test, on searches from real people, is planned under Results.
 
 ## Results
 
@@ -286,6 +288,24 @@ pulls the hybrid down too. I tried dropping asking words from the BM25 half: the
 down. It would also change 52 of the 90 held-out searches, which I can't use for a fair test again. So it isn't live.
 It needs new real searches first.
 
+### Next test: searches from real people
+49 of the 90 held-out searches are full questions, but only 2 of the 52 real ones are. So the held-out sets don't show
+how people really type. And in the December round, 70 of the 75 searches came from one tester. This round is meant to
+fix both.
+
+**The plan, committed before sharing the link:**
+- People get a link ending in `?via=friends`. The page adds a random code for each visit, so the log shows which
+  searches belong together, but not who typed them. I don't use that link for my own checks.
+- `src/readlog.py` keeps only new searches: no repeats, nothing from the older test sets, at most 10 from one visit.
+- They are labelled by reading the notes, before any method is run on them. Searches with no right page in the notes
+  are counted, but can't be scored.
+- There is one main test, run once: MRR, hybrid (weight 4) minus BM25. It runs when 60 searches are labelled, or on
+  31 January 2027 with whatever is there. If the 95% interval is above 0, I call the gap proven.
+- Going by the 90 held-out searches, 60 searches have a 76% chance of showing a clear gap. If this one isn't clear, I
+  say so.
+- The asking-words fix above isn't part of this test, because it only affects searches with asking words. If fewer
+  than 1 in 5 of the new searches are questions, I drop it.
+
 ## How to run
 ```
 pip install -r requirements.txt
@@ -307,8 +327,9 @@ python3 -m src.howmany hybrid bm25 eval/questions.csv eval/classmates.csv   # ho
 python3 -m src.evaluate eval/heldout.csv hybrid 4   # held-out searches, embedding weight 4
 python3 -m src.evaluate eval/shortforms.csv hybrid 4   # 12 tuning searches retyped with pq, dp and algo
 python3 -m src.rephrase                # the same searches reworded as questions, all three methods
+python3 -m src.readlog real.log        # new real searches from a copy of the server log
 python3 -m src.compare eval/classmates.csv          # both methods, question by question
-python3 -m pytest                      # 71 tests (API tests need index.pkl and embeddings.npz)
+python3 -m pytest                      # 77 tests (API tests need index.pkl and embeddings.npz)
 ```
 Or run everything in Docker (it builds the index and the embeddings inside the image):
 ```
