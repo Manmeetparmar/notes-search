@@ -108,7 +108,7 @@
 
             let response, data;
             try{
-                response = await fetch("/search?q=" + encodeURIComponent(q) + "&mode=" + mode + "&via=" + encodeURIComponent(via));
+                response = await fetch("/search?q=" + encodeURIComponent(q) + "&mode=" + mode + "&via=" + encodeURIComponent(visit));
                 data = await response.json();
             } catch(error){
                 statusLine.textContent = "Could not reach the server, Is it Running?";
