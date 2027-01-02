@@ -50,7 +50,7 @@
     Didn't find what you wanted? <a id="feedback" href="https://forms.gle/QMxrreyrqfDrXqek8" target="_blank">Tell me in 1 minute</a>.
     </p>
     <form id="search-form">
-        <input id="query" type="text" placeholder="e.g. heap sort" autofocus>
+        <input id="query" type="text" placeholder="what do you want to find?" autofocus>
         <button type="submit">search</button>
     </form>
     <p id="modes">
@@ -63,6 +63,7 @@
     <ol id="results"></ol>
 
     <footer>
+        <p>The words you search are saved, without your name, to test and improve this search.</p>
         Notes: <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006 Introduction to Algorithms, Spring 2020</a>
         by Erik Demaine, Jason Ku and Justin Solomon, from MIT OpenCourseWare,
         under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
@@ -101,13 +102,13 @@
                 return;
             }
             const mode = document.querySelector('input[name="mode"]:checked').value;
-            history.replaceState(null, "", "?q=" + encodeURIComponent(q) + "&mode=" + mode);
+            history.replaceState(null, "", "?q=" + encodeURIComponent(q) + "&mode=" + mode + ( via ? "&via=" + encodeURIComponent(via) : ""));
             statusLine.textContent = "Searching...";
             resultList.innerHTML = "";
 
             let response, data;
             try{
-                response = await fetch("/search?q=" + encodeURIComponent(q) + "&mode=" + mode);
+                response = await fetch("/search?q=" + encodeURIComponent(q) + "&mode=" + mode + "&via=" + encodeURIComponent(via));
                 data = await response.json();
             } catch(error){
                 statusLine.textContent = "Could not reach the server, Is it Running?";
@@ -153,6 +154,8 @@
         }
 
         const params = new URLSearchParams(window.location.search);
+        const via = params.get("via") || "";
+        const visit = via ? via + "-" + Math.random().toString(36).slice(2, 6) : "";
         if (params.has("q")) {
             queryBox.value = params.get("q");
             for (const radio of document.querySelectorAll('input[name="mode"]')) {

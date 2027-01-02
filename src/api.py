@@ -37,7 +37,7 @@ def health():
     return {"status": "ok", "pages": len(doc_lengths), "chunks": len(chunk_ids)}
 
 @app.get("/search")
-def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", "embed", "hybrid"] = "bm25"):
+def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", "embed", "hybrid"] = "bm25", via: str = ""):
     if not q.strip():
         raise HTTPException(status_code=400, detail="Query must not be empty")
     searched = spell_out(q) if mode == "hybrid" else q
@@ -61,5 +61,5 @@ def search_notes(q: str, k: int = Query(10, ge=1, le=50), mode: Literal["bm25", 
         results.append({"file": file, "page": page, "score": round(score, 3), "snippets": make_snippet(text,terms)})
     conn.close()
     top = f"{results[0]['file']} p{results[0]['page']}" if results else "-"
-    logger.info("search q=%r mode=%s results=%d top=%s ms=%.1f", q, mode, len(results), top, ms)
+    logger.info("search q=%r via=%r mode=%s results=%d top=%s ms=%.1f", q, via[:30], mode, len(results), top, ms)
     return {"query": q, "searched": searched, "mode": mode, "terms": terms, "missing": missing, "took_ms": round(ms, 2), "results": results}

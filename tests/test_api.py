@@ -67,6 +67,19 @@ def test_search_is_logged(caplog):
     assert "q='heap sort'" in caplog.text
     assert "results=10" in caplog.text
 
+def test_log_says_which_link_a_search_came_from(caplog):
+    caplog.set_level(logging.INFO, logger="notes_search")
+    client.get("/search", params={"q": "heap sort", "via": "friends-k3x9"})
+    client.get("/search", params={"q": "heap sort"})
+    assert "q='heap sort' via='friends-k3x9' mode=" in caplog.text
+    assert "q='heap sort' via='' mode=" in caplog.text
+
+def test_a_long_link_name_is_cut_but_the_search_still_works(caplog):
+    caplog.set_level(logging.INFO, logger="notes_search")
+    respose = client.get("/search", params={"q": "heap sort", "via": "x" * 500})
+    assert respose.status_code == 200
+    assert "via='" + "x" * 30 + "' mode=" in caplog.text
+
 def test_search_reports_missing_words():
     response = client.get("/search", params={"q": "quicksort time complexity"})
     assert response.json()["missing"] == ["quicksort"]
